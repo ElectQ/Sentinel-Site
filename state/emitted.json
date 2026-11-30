@@ -3024,16 +3024,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3045,9 +3045,13 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "innei:a:6a2afe9b9703d541": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
+  },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3070,16 +3074,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-11-29",
-    "emitted_at": "2026-11-29T01:56:47.307132+00:00"
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -7457,6 +7461,10 @@
   "sandflysecurity-blog:a:389d7ec51f257360": {
     "bundle_date": "2026-09-29"
   },
+  "sandflysecurity-blog:a:3f0abea9033f1fbc": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
+  },
   "sandflysecurity-blog:a:421bace52c6d34e5": {
     "baseline": true,
     "bundle_date": "baseline"
@@ -8118,6 +8126,10 @@
   "unknowncheats-ac:a:1b9b48d180763724": {
     "bundle_date": "2026-08-04"
   },
+  "unknowncheats-ac:a:21b3bd9f4d9c988f": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
+  },
   "unknowncheats-ac:a:269340bd99173922": {
     "bundle_date": "2026-09-11"
   },
@@ -8471,6 +8483,10 @@
     "bundle_date": "2026-10-25",
     "emitted_at": "2026-10-24T23:02:49.485103+00:00"
   },
+  "unknowncheats-ac:a:bcd8778245c3d295": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
+  },
   "unknowncheats-ac:a:bd555d0b4cb6d7e2": {
     "bundle_date": "2026-10-10",
     "emitted_at": "2026-10-10T00:39:58.428209+00:00"
@@ -8614,6 +8630,10 @@
   },
   "unknowncheats-ac:a:f6aee2a993090f94": {
     "bundle_date": "2026-08-19"
+  },
+  "unknowncheats-ac:a:f8c685bdb59414b0": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "unknowncheats-ac:a:f8fad94255cc1019": {
     "bundle_date": "2026-08-12"
@@ -9101,6 +9121,10 @@
   },
   "yage-share:a:1a9515dcdf0f53c6": {
     "bundle_date": "2026-08-03"
+  },
+  "yage-share:a:1afb999cc1ea3c50": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "yage-share:a:1bca77f6ca79fa7d": {
     "bundle_date": "2026-11-29",
@@ -10016,6 +10040,10 @@
   "yage-share:a:cb5bc109c885e0dd": {
     "bundle_date": "2026-11-10",
     "emitted_at": "2026-11-10T03:22:24.293785+00:00"
+  },
+  "yage-share:a:cb6a5f9a3da18124": {
+    "bundle_date": "2026-11-30",
+    "emitted_at": "2026-11-30T02:35:04.802581+00:00"
   },
   "yage-share:a:cb76558a5119c7be": {
     "baseline": true,

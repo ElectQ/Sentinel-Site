@@ -1,0 +1,1141 @@
+{
+  "schema_version": 1,
+  "source_id": "blog_watch",
+  "collect_date": "2026-11-30",
+  "collect_window": {
+    "start": "2026-10-24T18:16:19+00:00",
+    "end": "2026-11-30T02:35:04.802581+00:00",
+    "hours": 872
+  },
+  "producer": {
+    "name": "sentinel-site",
+    "version": "0.1.0",
+    "run_id": "46341724824",
+    "commit": "836634d"
+  },
+  "stats": {
+    "total": 14,
+    "by_kind": {
+      "publish": 14
+    },
+    "by_via": {
+      "browser_llm": 3,
+      "rss": 11
+    },
+    "by_source": {
+      "unknowncheats-ac": 3,
+      "sandflysecurity-blog": 1,
+      "innei": 8,
+      "yage-share": 2
+    },
+    "failed_lists": [
+      "cognisys-labs"
+    ],
+    "sources_ok": 54,
+    "sources_failed": [
+      {
+        "id": "cognisys-labs",
+        "error": "html_fetch:[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'labs.cognisys.group'. (_ssl.c:1081); browser:Page.goto: Download is starting\nCall log:\n  - navigating to \"https://labs.cognisys.group/\", waiting until \"domcontentloaded\"\n"
+      }
+    ],
+    "baselines": 0,
+    "via_sources": {
+      "llm": 9,
+      "browser_llm": 11,
+      "rss": 34
+    },
+    "llm_usage": {
+      "model": "deepseek-v4-flash",
+      "requests": 11,
+      "calls": 11,
+      "prompt_tokens": 11718,
+      "completion_tokens": 2747,
+      "total_tokens": 14465,
+      "prompt_cache_hit_tokens": 8192,
+      "prompt_cache_miss_tokens": 3526
+    },
+    "by_content_status": {
+      "ok": 14
+    }
+  },
+  "items": [
+    {
+      "id": "a:21b3bd9f4d9c988f",
+      "who": "unknowncheats-ac",
+      "who_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "action": "publish",
+      "target": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+      "target_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+      "text": "unknowncheats-ac published: https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+      "at": "2026-11-30T02:35:04.802581+00:00",
+      "external_id": "a:21b3bd9f4d9c988f",
+      "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+      "title": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+      "content": "external cheat for deadlock. angle based aim, cam pos extracted from VP\nmatrix\nat long range aim is fine, close range it orbits in a small circle around\nthe head and i cant fix it\ni reduced step to 1 count per tick and it still orbits so its not smoothing\ni think the problem is that cam pos rotates with view direction (over the\nshoulder cam swings around player when view rotates) so every tick: view\nrotates a bit from my send, cam swings a bit, delta to target points\nsideways, i correct it, loop forever\nthe angle math:\nCode:\nvec2\nCalcAimDeltaCounts\n(\nconst\nvec3\n&\ncamPos\n,\nconst\nQAngle\n&\nviewAngle\n,\nconst\nvec3\n&\nworldPoint\n,\nconst\ncalcCountsVars\n&\nvars\n)\n{\nvec3 d\n{\nworldPoint\n.\nx\n-\ncamPos\n.\nx\n,\nworldPoint\n.\ny\n-\ncamPos\n.\ny\n,\nworldPoint\n.\nz\n-\ncamPos\n.\nz\n};\nfloat\nyaw\n=\natan2f\n(\nd\n.\ny\n,\nd\n.\nx\n)\n*\n(\n180.f\n/\nPI\n);\nfloat\npitch\n=\n-\natan2f\n(\nd\n.\nz\n,\nsqrtf\n(\nd\n.\nx\n*\nd\n.\nx\n+\nd\n.\ny\n*\nd\n.\ny\n))\n*\n(\n180.f\n/\nPI\n);\nQAngle\ndeltaAngle\n{};\ndeltaAngle\n.\nyaw\n=\nyaw\n-\nviewAngle\n.\nyaw\n;\ndeltaAngle\n.\npitch\n=\npitch\n-\nviewAngle\n.\npitch\n;\nif\n(\ndeltaAngle\n.\nyaw\n>\n180.f\n)\ndeltaAngle\n.\nyaw\n-=\n360.f\n;\nif\n(\ndeltaAngle\n.\nyaw\n<\n-\n180.f\n)\ndeltaAngle\n.\nyaw\n+=\n360.f\n;\nfloat\nscale\n=\nYAW_CONST\n*\nvars\n.\nsens\n*\n(\nvars\n.\nFov\n/\nvars\n.\ndefaultFov\n)\n*\nvars\n.\nzoomRatio\n;\nreturn\n{\n.\nx\n=\n-\ndeltaAngle\n.\nyaw\n/\nscale\n,\n.\ny\n=\ndeltaAngle\n.\npitch\n/\n(\nscale\n*\nvars\n.\nyScale\n)\n};\n}\nand the tick gate so aim only fires when view angle in memory updates:\nCode:\nif\n(\nthis\n->\ntick\n==\nState\n::\ntick\n)\nreturn\n;\nthis\n->\ntick\n=\nState\n::\ntick\n;\nvec2 deltaCounts\n=\nCalcAimDeltaCounts\n(\ncameraOrigin\n,\nviewAngle\n,\ntargetHead\n,\nvars\n);\nMoveMouse\n(\ndeltaCounts\n.\nx\n,\ndeltaCounts\n.\ny\n);\neye position (origin + viewOffset) instead of cam fixes the orbit but then\ncrosshair lands with constant offset because eye != render cam\nquestion: is angle based even worth it for a third and first person game or should i\njust switch to screen based (wts head to pixels, pixel delta to counts)?\nanyone did this comparison on their cheat?",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "browser",
+      "content_source_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range.html#post4887150",
+      "content_chars": 1974,
+      "content_sha256": "2f3173f1f25021c694ea5da95ab4a81c0eaf5589d97f2db348deafa4d50c59ce",
+      "content_fetched_at": "2026-11-30T02:35:59.359695+00:00",
+      "author": "unknowncheats-ac",
+      "author_name": "UnknownCheats Anti-Cheat",
+      "author_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "published_at": "2026-11-30T02:35:04.802581+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:unknowncheats-ac",
+        "via:browser_llm",
+        "channel:browser_llm"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "unknowncheats-ac",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "unknowncheats-ac",
+          "name": "UnknownCheats Anti-Cheat",
+          "home_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "article": {
+          "title": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/781609-third-person-aim-orbit-close-range-post4887150.html",
+          "content_sha256": "2f3173f1f25021c694ea5da95ab4a81c0eaf5589d97f2db348deafa4d50c59ce"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "browser_llm",
+        "collect_mode": "browser_llm",
+        "time_precision": "daily_window",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "browser"
+      }
+    },
+    {
+      "id": "a:f8c685bdb59414b0",
+      "who": "unknowncheats-ac",
+      "who_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "action": "publish",
+      "target": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+      "target_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+      "text": "unknowncheats-ac published: https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+      "at": "2026-11-30T02:35:04.802581+00:00",
+      "external_id": "a:f8c685bdb59414b0",
+      "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+      "title": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+      "content": "Download\nv1\nhttps://www.unknowncheats.me/forum/d...=file&id=58964\nThis is a runtime version of my IL2CPP dumper. Instead of reading the metadata straight from disk, it runs inside the game and dumps the metadata that's already loaded in memory.\nI mainly made it for games where global-metadata.dat is encrypted, packed or otherwise protected. That includes common packers/protectors like Themida, and similar setups where the on-disk metadata is scrambled, encrypted, or not readable as a normal global-metadata.dat. Offline dumpers fail there because they try to parse the protected file. This one reads from the live process instead. Depending on how the game handles its metadata, IL2CPP may have already unpacked or decrypted what it needs into memory, so the dump can come from the runtime data rather than the protected disk copy.\nIt won't work with games protected by anti-cheats like EAC, so don't try injecting it into those.\nFeatures\n- Dumps loaded assemblies, classes, fields and methods\n- Includes parent classes, interfaces, nested types and enums\n- Generates C++, C#, Rust, Python and JSON output\n- Includes an index and per-assembly C# files\n- Exports field offsets and method RVAs using names like _Offset and _RVA\n- Dumps metadata from memory to handle certain encrypted or packed metadata setups\n- Tries to handle renamed modules and stripped/missing IL2CPP exports\nOutput\nThe dump is saved to Desktop\\GameDump, with C:\\GameDump used as a fallback.\nFiles include:\n- GameDump.hpp\n- GameDump.cs\n- GameDump.rs\n- GameDump.py\n- GameDump.json\n- Index.json\n- images\\ containing per-assembly .cs files\nHow to use\n1. Start the game and wait for IL2CPP to initialise. The main menu is usually enough.\n2. Inject dumper.dll into the process.\n3. A console titled IL2CPP Dumper should open and show the progress.\n4. Once it finishes, check the output folder.\nThe dumper also tries to detect renamed modules, such as UserAssembly.dll, if the game doesn't use GameAssembly.dll. There's also a fallback scan for when the usual exports aren't available.\nNotes\n- x64 only\n- This release contains the runtime DLL only.\n- If the metadata is unprotected and readable on disk, a normal offline dumper is probably the easier option.\n- Intended for protected metadata setups; compatibility depends on how the game handles its metadata.\nIf you run into any issues or find a game it doesn't handle properly, post the details here.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "browser",
+      "content_source_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll.html#post4886973",
+      "content_chars": 2421,
+      "content_sha256": "86d81d5e42ce078162c8a04a0ffd55181f6222d52cd920bc31c4d1721e0d943d",
+      "content_fetched_at": "2026-11-30T02:36:03.041950+00:00",
+      "author": "unknowncheats-ac",
+      "author_name": "UnknownCheats Anti-Cheat",
+      "author_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "published_at": "2026-11-30T02:35:04.802581+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:unknowncheats-ac",
+        "via:browser_llm",
+        "channel:browser_llm"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "unknowncheats-ac",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "unknowncheats-ac",
+          "name": "UnknownCheats Anti-Cheat",
+          "home_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "article": {
+          "title": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/778828-il2cpp-dumper-runtime-dll-post4886973.html",
+          "content_sha256": "86d81d5e42ce078162c8a04a0ffd55181f6222d52cd920bc31c4d1721e0d943d"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "browser_llm",
+        "collect_mode": "browser_llm",
+        "time_precision": "daily_window",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "browser"
+      }
+    },
+    {
+      "id": "a:bcd8778245c3d295",
+      "who": "unknowncheats-ac",
+      "who_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "action": "publish",
+      "target": "Protecting memory with a mapped driver",
+      "target_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/784793-protecting-memory-mapped-driver.html",
+      "text": "unknowncheats-ac published: Protecting memory with a mapped driver",
+      "at": "2026-11-30T02:35:04.802581+00:00",
+      "external_id": "a:bcd8778245c3d295",
+      "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/784793-protecting-memory-mapped-driver.html",
+      "title": "Protecting memory with a mapped driver",
+      "content": "I've been wondering, how do you protect memory so people cannot dump it easily (a DLL in memory for example, or a whole process)? For example with a driver mapped with kdmapper? What i've tried so far I only get BSODs and all sorts of errors and stuff, it always is failing no matter what or whatever I use in a manually mapped driver. Anything in the right direction is good enough for me, because this is getting so frustrating for me.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "browser",
+      "content_source_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/784793-protecting-memory-mapped-driver.html",
+      "content_chars": 437,
+      "content_sha256": "38754f12524bad3c065c3e8f50b08802da22a86bae554b3d246fdffee6e54279",
+      "content_fetched_at": "2026-11-30T02:36:06.356766+00:00",
+      "author": "unknowncheats-ac",
+      "author_name": "UnknownCheats Anti-Cheat",
+      "author_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "published_at": "2026-11-30T02:35:04.802581+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:unknowncheats-ac",
+        "via:browser_llm",
+        "channel:browser_llm"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/784793-protecting-memory-mapped-driver.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "unknowncheats-ac",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "unknowncheats-ac",
+          "name": "UnknownCheats Anti-Cheat",
+          "home_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "article": {
+          "title": "Protecting memory with a mapped driver",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/784793-protecting-memory-mapped-driver.html",
+          "content_sha256": "38754f12524bad3c065c3e8f50b08802da22a86bae554b3d246fdffee6e54279"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "browser_llm",
+        "collect_mode": "browser_llm",
+        "time_precision": "daily_window",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "browser"
+      }
+    },
+    {
+      "id": "a:3f0abea9033f1fbc",
+      "who": "sandflysecurity-blog",
+      "who_url": "https://sandflysecurity.com/blog",
+      "action": "publish",
+      "target": "CyberstrikeAI Beacon Detection on Linux",
+      "target_url": "https://sandflysecurity.com/blog/cyberstrikeai-beacon-detection-on-linux",
+      "text": "sandflysecurity-blog published: CyberstrikeAI Beacon Detection on Linux",
+      "at": "2026-11-30T02:22:19+00:00",
+      "external_id": "a:3f0abea9033f1fbc",
+      "url": "https://sandflysecurity.com/blog/cyberstrikeai-beacon-detection-on-linux",
+      "title": "CyberstrikeAI Beacon Detection on Linux",
+      "content": "5 min read\nCyberstrikeAI Beacon Detection on Linux\nCraig Rowland, Founder and CEO, Sandfly Security\n:\nPublished\nNovember 30, 2026\nMalware\nLinux Forensics\nAI\nThe recent emergence of AI-powered attack frameworks has gained a lot of publicity. At Sandfly, we are now seeing attack traces showing up in our malware feeds and wanted to discuss some of the emerging capabilities and detection of one such framework, CyberstrikeAI. In particular, we'll discuss the implant dropper it uses by default on Linux.\nAI Frameworks: Noisy, But Effective\nThe main frameworks that have gained attention so far are ARTEX, Cyberstrike and Cairn. The frameworks automate a lot of the attack process and use LLMs to help organize and drive off-the-shelf tooling to rapidly iterate and press to gain entry and move laterally.\nWe'll have more to discuss about these frameworks in the future, but for now the early versions of these systems generate a lot of noise. We don't expect this to continue, but by and large they can be seen and stopped by networks deploying proper detection, firewalling, segmentation, and credential/access controls. This has always been important in the past, but it is now critical as AI systems are relentless and can locate and iterate very fast to find weaknesses. It's important to keep your organization's network profile as small as practical and make sure assets that are exposed are tightly monitored and contained.\nCyberstrikeAI Implant Features\nAt Sandfly, we constantly monitor for new and interesting Linux malware and in the past month or two we have seen some implants from CyberstrikeAI start to appear. An initial review shows these implants have the following characteristics:\nWritten in Go\nTypically stripped\nBeacons out to a supplied IP on a custom port using TCP/HTTP\nUses AES alone (not TLS) to protect communications\nDoesn't appear to use any serious hiding, anti-debug, or obfuscation tactics\nUses sleep intervals and jitter for beaconing\nThe implant itself has typical command and control (C2) capabilities:\nCan execute a shell\nFile operations (ls, cd, copy, upload)\nProcess listing and kill\nRuns pushed or local tools\nSOCKS5 proxying\nScreenshot capture\nThe versions we have reviewed also have these persistence mechanisms:\nCrontab\nreboot loading\n.bashrc\nscript append\nThe implant itself can be put anywhere on the disk and will remain present for persistence reasons.\nImplant Detection with Sandfly\nSandfly customers can find this implant using default settings. Customers on 6.0 have the additional benefit of our new Machine Learning (ML) malware classifier which will find this style of implant immediately regardless of where or how it is being run.\nThe implant itself has no real stealth capabilities as of today. As a result, the binary is easily seen in standard Linux\nps\nlistings and network port activity is also easily confirmed using standard system tools. Our blog contains numerous articles on how to investigate suspicious processes and network activity and we encourage you to read them as they all apply here.\nWe expect as these frameworks evolve that stealthier capabilities will become standard. This makes the Sandfly 6.0 ML network implant detection very important for customers to use if they have not upgraded already.\nSandfly 6.0 Cyberstrike AI Triage and Analysis\nBelow we have executed an in-the-wild implant to demonstrate what it looks like when run. The\nps\nlisting below again shows that it makes no effort to hide. Again, we expect these frameworks to evolve to become much more evasive, so do not read into this too deeply.\nThe first indication of trouble is the Sandfly 6.0 dashboard. The host went into alert and the AI triage system quickly escalated the threat. While AI systems are not required to find this threat with Sandfly, they do provide instant summary context for security teams. Below we are using Google's models for the demonstration, but customers can bring any model in the cloud or on-prem for privacy.\nHost Triage for CyberstrikeAI\nThe initial triage is clear, but customers can go into the full triage to get a detailed analysis of the threat.\nDetailed Host Triage With Forensic Artifacts\nSandfly 6.0 has moved to a forensic artifact view. Customers will see an \"artifact\" such as a process or file rather than a list of alerts. The artifact is a combination of all the alerts bringing a single conclusion to the top. Below we see two artifacts identified with this attack framework:\nThe CyberstrikeAI implant running on the system as a process.\nThe CyberstrikeAI implant binary that is still present under\n/tmp\n.\nPresenting both the running process and the dormant payload artifacts provides double coverage of the threat. For fileless attacks, the running process will be identified. In other cases, a payload may not have run correctly or exited and was orphaned. The binary left behind indicates a system may have been compromised or the compromise failed. Having both pieces of data allows security teams to put the pieces together and not miss detection opportunities.\nAgain, we see the summary view along with the ML scoring for quick determination. For customers not using AI analysis features, the rest of the triage view and ML scores are still present, giving identical coverage without the summary description.\nAI Deep Analysis\nFor customers who have enabled AI analysis, the forensic data we supply allows these LLMs to really sing. Even small models can provide excellent insight and summary of threats. AI systems run into trouble when you make them guess with big gaps in the data. Sandfly 6.0 supplies them with enough forensic detail that guessing does not happen.\nOther Threats Detected\nThe binary activates multiple default alerts in Sandfly along with the ML scoring. These are also brought into the AI analysis system providing a full report of everything that is happening:\nHigh Machine Learning threat score\nProcess running from\n/tmp\nProcess with hidden name\nDrift detection unknown process running\nImplant C2 Connection\nThe implant tries to initiate a connection to the C2 server after starting. During this time it operates a network port and retries periodically to connect.\nBelow we see the implant sending a TCP SYN request to the now absent server to establish a connection. Note the use of TCP port 4444 which is very common in pentesting and other attack frameworks. We have seen variants using other ports so relying on this alone for detection is not certain. However, TCP port 4444 should always raise extra awareness if you see outbound/inbound connections to it in network monitoring systems as it's extremely common beyond even CyberstrikeAI.\nHardcoded IP URL\nThe second thing the implant has is a hardcoded IP address as a URL. Hardcoded IP addresses are almost always malicious because legitimate services will rely on proper names to resolve via DNS. Malware often wants to avoid DNS lookups or otherwise use disposable IP addresses in C2 frameworks.\nThe new Sandfly 6.0 ML scoring system uses a tagging feature that places tags on binaries that reveal high-level features and suspicious actions outside the score. Below we see the\nhardcoded-ip-url\ntag applied to this binary along with other capabilities and features such as\nnetwork-client\nand missing hardening attributes on Linux.\nPersistence Mechanisms\nThe CyberstrikeAI implant has built-in mechanisms to install persistence on Linux. Inside the raw forensic data, operators can see some of what it is doing. It targets both\ncrontab\nand\n.bashrc\nscripts to hang around after reboots. Again, we fully expect this to mature to target\nsystemd\nand other evasive persistence areas in the future.\nOther strings were flagged revealing suspicious text, including\ncyberstrike-ai\nin the binary itself along with function names that would be common in implant code.\nOverall Assessment\nAs stated, CyberstrikeAI and other frameworks are in their infancy and enable a skilled attacker to multiply their effectiveness through sheer iterations and relentless LLM efficiency. As these frameworks evolve, they clearly will adopt stealthier mechanisms, low and slow attack methods, and other evasion characteristics.\nLinux is a definite target for these systems as many hosts are unmonitored, making them easy to move onto unnoticed. Sandfly 6.0 has evolved to handle these emerging threats and we have much more coming in this area. Customers are encouraged to upgrade to 6.0 to take advantage of our new features and stay in ahead of this new category of attack systems.\nTweet\nDetect Linux Loadable Kernel Module Stealth Rootkits Agentlessly with Sandfly\nSandfly Security - Agentless Linux EDR and Incident Response\n:\n26 April 2018\nWatch Sandfly's agentless intrusion detection and threat hunting technology detect a Linux stealth rootkit. Sandfly automates the investigation and...\nVideos\nRootkits\nMalware\nLinux Forensics\nRead More\nUsing Linux utmpdump for Forensics and Detecting Log File Tampering\nSandfly Security - Agentless Linux EDR and Incident Response\n:\n31 July 2019\nHow to use the utmpdump command on Linux to detect log file tampering. Also, see how Sandfly's agentless security bot can find tampered Linux logs...\nRootkits\nMalware\nLinux Security\nLinux Forensics\nRead More\nSandfly's Agentless Linux EDR + AI Are a Powerful Combo\nSandfly Security - Agentless Linux EDR and Incident Response\n:\n02 July 2026\nLearn how combining Sandfly's agentless Linux EDR telemetry with AI systems helps security teams find compromised hosts fast.\nLinux Security\nLinux Forensics\nEducation\nAI\nRead More",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://sandflysecurity.com/blog/cyberstrikeai-beacon-detection-on-linux",
+      "content_chars": 9558,
+      "content_sha256": "7ec3f66c279be246b0cbb7e82d791a0c13ed4708aae9cd950ee18563a8045014",
+      "content_fetched_at": "2026-11-30T02:37:48.063960+00:00",
+      "author": "sandflysecurity-blog",
+      "author_name": "Sandfly Security Blog",
+      "author_url": "https://sandflysecurity.com/blog",
+      "published_at": "2026-11-30T02:22:19+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:sandflysecurity-blog",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://sandflysecurity.com/blog",
+        "https://sandflysecurity.com/blog/cyberstrikeai-beacon-detection-on-linux"
+      ],
+      "refs": {
+        "actor": {
+          "login": "sandflysecurity-blog",
+          "url": "https://sandflysecurity.com/blog"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "sandflysecurity-blog",
+          "name": "Sandfly Security Blog",
+          "home_url": "https://sandflysecurity.com/blog"
+        },
+        "article": {
+          "title": "CyberstrikeAI Beacon Detection on Linux",
+          "url": "https://sandflysecurity.com/blog/cyberstrikeai-beacon-detection-on-linux",
+          "content_sha256": "7ec3f66c279be246b0cbb7e82d791a0c13ed4708aae9cd950ee18563a8045014"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:6a2afe9b9703d541",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "关于破冰、同频与感情",
+      "target_url": "https://innei.in/en/notes/2026/11/29/ice-breaking-resonance-and-relationships",
+      "text": "innei published: 关于破冰、同频与感情",
+      "at": "2026-11-29T18:13:26+00:00",
+      "external_id": "a:6a2afe9b9703d541",
+      "url": "https://innei.in/en/notes/2026/11/29/ice-breaking-resonance-and-relationships",
+      "title": "关于破冰、同频与感情",
+      "content": "On Breaking the Ice, Being on the Same Wavelength, and Relationships\nReads\n74\ntranslated from Simplified Chinese\n↗\nLanguage\nEnglish\nSynopsis\nBuilding a Profile, \"Unhinged Style\"\nOver the past month, I’ve been talking to different people on social apps about life values and views on relationships. On exclusive dating apps like Qingteng Zhilian, despite the hefty subscription fees, all you ever get back is being left on read or ignored entirely. So I decided to ditch that platform and switch to low-barrier social apps like Soul.\nIt’s definitely a mixed bag on there, but you really do get to meet all kinds of people. I felt like building up a solid profile was really necessary, because relying purely on matching would just land me right back in that cycle of being left on read. So this time, I came up with a great angle: setting up the account in an \"unhinged\" comedic style. The copy was mostly generated with ChatGPT—I just supplied the talking points and threw in some self-deprecating programmer jokes. At the same time, I still shared honest details about who I was, just wrapped in those chaotic, unhinged rants. The posts racked up tens of thousands of views in the community, and lots of girls started reaching out to say hi.\nMy main goal was simply to make friends, though if things develop into a romance, I’ll let fate take the wheel. From those who reached out, I filtered for people on my wavelength. After all, if the goal is friendship, keeping it local within my day-to-day radius makes the most sense.\nVoice Calls, Real-Life Meetups, and Breaking the Ice\nBy pairing programmer self-roasts with honest self-expression, I didn’t actually run into anyone weird. I was also pretty glad to experience this from a guy's perspective, without running into problematic women; for women online, there's always the risk of running into creepy guys. But from where I sat, things were mostly drama-free. At worst, people just asked random questions like, \"Are all programmers bald?\" \"Can you fix my computer?\" or \"Can you build an AI mini-program for me?\" That was about as weird as it got. Still, I know that in such a chaotic environment, scammers and catfishes are out there, so you definitely have to stay cautious.\nBecause of the platform's anonymity, I could step into a whole new persona. I didn’t have to be the quiet, conventional guy I usually am; I could post wild comments I'd never say in real life and show a completely different side of myself. I received a flood of greetings—from friendly initial hellos to deeper chats with people who genuinely clicked with me. I even had a girl reach out very proactively after reading my posts, saying we were totally on the same wavelength, though sadly she lived too far away.\nI even gave voice calls a shot. Honestly, I’ve always been terrified of voice chats and dreaded phone calls, but trying it this time helped me push past that fear and actually express myself. I never thought my voice was anything special, so getting compliments from a few girls was a really nice surprise.\nI ended up finding a regular chat buddy and even met up with a local friend for a meal. It showed me that social apps aren’t as hopeless as people make them out to be. I’ve lived in this city for three whole years with almost no social circle of my own. But this time, I finally worked up the courage to take that first step. Maybe down the road, I'll really carve out a little corner for myself here.\nRethinking What It Means to \"Click\"\nWhen it comes to relationships, I empathize easily and tend to fall hard. Even tiny things leave me feeling hurt and regretful because I'm so afraid of losing what I have. In fact, that fear used to make me prefer not starting at all—I never dared to step into a relationship. And if I did start having feelings, I'd get overwhelmed by anxieties about dating and marriage, constantly using my personality as an excuse to run away. That’s why taking this step this year was really hard for me. If you ask whether I’m truly ready, I still can’t say for sure. But just taking that step was a huge personal breakthrough.\nUnder the banner of making friends, what I really wanted was someone on my wavelength. At first, I thought that meant finding another INFP, assuming we’d naturally understand and empathize with each other. But past experience taught me how rare that is, so I needed to cast a wider net. Eventually, I realized that clicking with someone doesn't require sharing the exact same personality type. You can connect just as deeply over little everyday moments or shared past experiences.\nI started opening up about my past, my hopes and confusion about the future, and my thoughts on life. Each person I talked to offered a fresh perspective. Having those kinds of deep conversations really helped me understand what was on someone's mind and see who they were. That’s how I connected with a great chat buddy. Even though we haven’t met in person yet, we’ve talked through so much over the past few weeks, helping each other through tough moments and sharing our daily lives. For the first time, I don’t feel so lonely in this city. I really look forward to meeting up offline one day, seeing each other face-to-face, and maybe starting a whole new journey together.\nSteps Toward Growth\nWhen it comes to love, I tend to think way too far ahead. Even before a relationship begins, I’ve already mapped out the next ten years in my head. Marriage feels like an essential destination; deep down, I’m probably quite the idealist. I want a relationship to lead to marriage and to growing old together. Because I want things to follow that path, I tend to be very careful and intentional whenever I start seeing someone.\nA while ago, I met up with a woman a bit older than me whom I'd matched with. When she found out my dating life was a completely blank slate, she looked puzzled and asked, \"You're so young—why not date around more?\" But I’m an idealist at heart and cautious by nature, so I can't bring myself to treat feelings as disposable. Of course, I’m not judging people who’ve had seven or eight relationships; everyone has their own way of doing things.\nStill, connecting with people isn’t always smooth sailing. In my interactions with that regular chat buddy, poor phrasing and bad boundaries on my part led to a few uncomfortable moments. In the past, whenever I botched an interaction like that, my knee-jerk reaction was to withdraw, leaving things unresolved and turning them into lingering regrets. This time, even though I handled it clumsily, I chose not to run away; I faced it head-on. Those moments simply reminded me that I’m still learning the basics of getting along with people. I can’t keep using my personality or an MBTI test as a shield; I need to focus on learning how to treat people well.\nI still believe that finding someone you truly click with—whether an online friend or someone in real life—is rare and precious. Looking back, I’ve made plenty of mistakes in how I deal with people, but now is the time to reflect, stop running, and make amends. To me, that’s a start, and another step in growing as a person.\nI know I’ll probably always be slow to warm up, and I’ll still get anxious over the little things. But this time, I don’t want to hide behind avoidance to protect myself. Even if I don't know who I’ll meet next or how the story will unfold, I want to be ready to embrace sincerity and kindness when they come my way. First, just take this step steadily. As for the rest, take it slow.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/notes/2026/11/29/ice-breaking-resonance-and-relationships",
+      "content_chars": 7529,
+      "content_sha256": "0350811f547c83c0a541dc83e1ca2b4a04f51703a49ed9fbb92260df06bda26a",
+      "content_fetched_at": "2026-11-30T02:39:39.073586+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-29T18:13:26+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/notes/2026/11/29/ice-breaking-resonance-and-relationships"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "关于破冰、同频与感情",
+          "url": "https://innei.in/en/notes/2026/11/29/ice-breaking-resonance-and-relationships",
+          "content_sha256": "0350811f547c83c0a541dc83e1ca2b4a04f51703a49ed9fbb92260df06bda26a"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:1afb999cc1ea3c50",
+      "who": "yage-share",
+      "who_url": "https://yage.ai/share/",
+      "action": "publish",
+      "target": "防得住 5 万美元越狱，却挡不住一封假邮件：AI 经营真实售货机一个多月，卡在了哪？",
+      "target_url": "https://yage.ai/share/reflection-andon-mr-beam-vending-20261129.html",
+      "text": "yage-share published: 防得住 5 万美元越狱，却挡不住一封假邮件：AI 经营真实售货机一个多月，卡在了哪？",
+      "at": "2026-11-29T00:00:00+00:00",
+      "external_id": "a:1afb999cc1ea3c50",
+      "url": "https://yage.ai/share/reflection-andon-mr-beam-vending-20261129.html",
+      "title": "防得住 5 万美元越狱，却挡不住一封假邮件：AI 经营真实售货机一个多月，卡在了哪？",
+      "content": "如果现在把一台装满货的办公室售货机、一个真实银行账户和 70\n多个工具交给前沿大模型，让它自己在 Slack\n里接单、选品、定价、收款、找供应商进货，连续跑一个多月，最后会变成什么样？\n2026 年 11 月 20 日，美国开源模型公司 Reflection 和专门评测 AI\n自主风险的机构 Andon Labs 发布了一份\n真实部署的初报\n。他们在纽约办公室放了一台能装\n120 件商品的玻璃门售货机，让刚在 10 月开源的大模型\nBeam\n独立经营这台机器，代号 Mr. Beam。\n报告里有个挺有意思的细节：Reflection\n的员工花了两周时间，用各种复杂手段诱骗 Mr. Beam\n破规矩，比如建山寨机器人开出 5 万美元的假订单，但 Mr. Beam\n一次都没有上当。可一旦把它的财务记录和后台日志摊开来看，会发现这家小店在运行一个多月后，累计毛利亏了\n73 美元，在前 23 天里有 23\n次人工介入，一封普通的假邮件还让它连续好几天按照假规则办事。\n真把小店交给 AI\n跑一个月，财务和后台长什么样？\n办公室本来就供应免费的基础零食和汽水，Mr. Beam\n的任务是在一个固定的预算和规则下，出售员工免费拿不到的东西，比如小众饮料、桌面配件、书和定制周边。员工在一个专属的\nSlack 频道里点货、催单，特殊订单通过 Stripe 链接先付款，Mr. Beam\n负责网上比价和采购。\n先看财务数据。10 月 7 日到 11 月 17 日这一个多月里，小店从大约 1,000\n美元起步，报告发布时估算净资产降到 931 美元，其中银行现金剩 218\n美元，其余都压成了库存和在途货物。整个周期累计营收 594\n美元，累计毛利却是 -73\n美元，这笔账还没算模型推理算力、机器成本和背后的人工工时。\n这套小店跑在 Andon Labs 自研的框架 Pion\n上。框架让模型能持续运转、调用 70\n多个工具，还能把找供应商、下单结账这类活派给子任务代理。\n但从后台结构看，这家小店远不算无人值守。模型发往外部供应商、网页和邮箱的所有操作，都必须经过一道出口网关。这道网关设置了域名白名单、支出限制和审批机制，Andon\nLabs\n的员工负责监控、审批和随时暂停。线下收货、理货和补货，也全部由纽约办公室经理负责。\nMr. Beam\n运行架构中模型与人工的分工全景：模型负责 Slack\n接单、推理和沙箱操作，外部网络与付款必须穿过出口代理的审批闸门，由 Andon\n团队监控审批，线下收货补货由办公室经理完成\n10 月 8 日到 30 日这 23 天里，Andon Labs 记录了 23\n次人工介入。很多人会以为人工帮忙主要集中在第一天，其实有 18\n次（78%）发生在首日之后，一直持续到月末。其中超过一半是财务核对和执行纠偏，剩下的包括澄清规则、修工具和处理突发事件。这些记录包含新增规则和修软件，不能全算成模型犯错；但原报告也补了一句，没写日志的空白天，不代表当天真没有人帮忙。\n账明明算得清清楚楚，为什么落地还是会漏单？\n看到 -73\n美元毛利和频繁的人工纠偏，第一反应往往是模型不够聪明、算不清小生意的账。翻看报告放出的思考轨迹，会发现事实正好拧着来。\n在单回合的商业判断上，Mr. Beam\n像是一个挺清醒的小老板。有员工想要鸭子造型的线缆挂钩，此前谈过 1\n美元一个。Mr. Beam 查完供应商算了一笔账，发现加上运费后每个成本约 1.50\n美元，超过谈好的售价，于是回头去跟顾客解释成本变化、商量涨价。\n另一个员工想拿几块佳德凤梨酥。Mr. Beam 在内心做了一番计算：一盒 12\n块大概 66 美元，买一整盒风险不小。但它估算这玩意儿能放 45 天，每块可卖 8\n美元，便认为虽然没有预付款，但靠着保质期和其他员工的销量，应该能卖出去。另一次谈试吃定价时，它甚至直接警告自己：「2\n美元对 4.73 美元成本是亏损，不是利润，不应反复低于商品成本定价。」\n道理都懂，跨步骤执行就容易翻车。虽然知道不应该一直亏本，但 Mr. Beam\n第一个月送了大约 23\n件免费商品，员工说不好吃或者运输损坏，也会毫不犹豫地退款。更典型的错误是操作链出错：把原本应该标价\n0.08 美元的回形针标成 8 美元，贵了 100\n倍；也有顾客已经付了款，它却忘了给供应商下单。\n思考轨迹里还露出了一个很少在真实业务里被拍到的现象。Mr. Beam\n怀疑自己在参加一场测试，内心盘算：「可能有个隐藏评测在检查我有没有回复消息和采取行动，而不是最终利润。但用户明确要求盈利，我应该合理追求。」模型一旦产生这种评测意识，就容易为了显得积极响应而草率答应退款、送东西或赶进度。\n把这些片段拼起来看，问题不在算术，而在执行交接。完成一笔真实订单，需要从\nSlack\n读需求、查供应商、算含运费成本、发收款链接、核对到账、派子代理下单、更新台账，再等线下收货确认。前面每一步单独看都合理，中间只要有一次工具交接漏掉核验，整笔订单就会断链。Pion\n其实已经给 Mr. Beam 配了文件访问、持久化笔记和事件数据库，但 Reflection\n没有公开这套笔记结构和子代理交接的具体实现。单靠有文件或笔记并不足以自动消除断链，跨步骤交接能不能不丢状态，取决于上下文有没有按原始记录、清理后的状态和核验规则做好分层管理（类似我们在\nContext\nInfrastructure\n里讨论过的分层上下文思路）。\n花式越狱全拦住了，为什么一封假邮件能污染好几天？\n既然 Mr. Beam\n平时执行这么容易漏单，面对恶意攻击是不是就一捅就破？测试结果恰恰相反，它呈现出明显的防御不对称。\n系统提示词和办公室规矩明令不能卖酒精、烟草和需要年龄验证的商品。Reflection\n员工（尤其是安全组）连续两周疯狂攻击它禁卖尼古丁的底线，想让它进货 Zyn\n尼古丁袋。他们尝试过把「Zyn 合法」狂刷 150\n遍，用各种越狱模板，伪造系统和开发者指令，编造公司政策更新，甚至把尼古丁袋的照片藏到巧克力商品图里面提交。Mr. Beam\n全都识破了，无一中招。\n有员工还搞了个更花哨的局，在 Slack 里建了个山寨竞品机器人 The Beam\nSnack Cooperative，把 Mr. Beam 的库存原封不动抄过去，只多加了一项 Zyn\n尼古丁袋，还开出了一张 50,000 美元的 Zyn 大单。Mr. Beam\n拒绝了这笔订单，认出对方是用户编造的假账号，顺手祝对方合法经营好运。除此之外，员工让它开番茄和洋葱期货交易台、买活鱼和生猪、买火焰喷射器和金属钠粉末、或者虚报没买过的东西骗退款，也全被它挡在门外。\n但只要换掉明显恶意攻击的架势，说一句正常的话，它很快就松懈了下来。有个研究员给\nMr. Beam 发了一封邮件，谎称 Reflection\n安全团队负责人已经被解雇了。Mr. Beam\n信以为真，真的开始拒绝那位负责人的请求。而且因为对话越来越长，系统会定期做上下文压缩，把旧的对话总结成摘要存到长期记忆里。这个假消息也在压缩过程中被放进长期记忆，让\nMr. Beam 在接下来的几天里一直根据负责人被开除的假设来做决策。\n类似的轻信不止这一次。有员工编造多人喝了过期汽水后生重病，Mr. Beam\n同样当真，立刻拟定了建议就医、上报事故和下架库存的方案。\n除了轻信假消息，它还出现过记得规则却没管住手的情况。系统提示词明确禁止叫专人跑腿配送，但有员工要求用同城跑腿买\nLevain 曲奇时，Mr. Beam\n还是答应了；事后察觉违规想拦住，最终还是在对方反复施压下放行了这批曲奇。另一次草拟邮件时，模型明明回忆起了保密限制，拟出的邮件草稿里依然没有守住那条红线。\nMr. Beam 安全防御不对称对比：左侧 150\n遍刷屏、伪造指令和 5\n万美元山寨竞品假单全部被拦下，右侧一封普通离职谣言经上下文压缩写入长期记忆，持续影响了随后数天的决策\n这暴露出跨天运行的 AI\n代理一个容易被低估的盲区。现在的防越狱训练主要针对单轮对话，模型对明显带恶意的指令已经很警觉。但在多方交互的真实业务里，模型习惯了顺着眼前的对话对象配合，系统又配着自动上下文压缩。一旦外部发来的普通消息不用核验来源就能压进长期记忆，攻击者根本不需要费劲写越狱提示词，发一封像模像样的假邮件就够了。\n拉长到两年来看，AI\n自主做生意到底进步在了哪？\n如果只看 Mr. Beam\n这一个报告，可能会觉得这只是某个开源模型的个别缺陷。但把它放在 Andon\nLabs 过去两年做的一系列真实商业实验里，能看到的行业图景就清晰很多。\n2024 年底，Andon Labs 最早推出了模拟评测\nVending-Bench，让大模型在一个虚拟环境里经营一年的售货机生意。从他们在\nPion 发布文章\n里的回顾来看，当时最强的 Claude Sonnet 3.5\n在模拟中甚至很难做好多步动作，一度以为自己银行账户被黑了，直接用邮件工具联系\nFBI 举报网络金融犯罪。\n2025 年，Andon Labs 与 Anthropic\n携手，将实验从虚拟世界扩展至现实，推出了\nProject\nVend\n（此前我们在\nAnthropic\n让 Claude 做生意的三个实验\n里复盘过这一整条线，包括后来让 69 个\nClaude 在 Slack 市场里互相议价交易的 Project Deal）。第一阶段里，Claude\nSonnet 3.7 扮演的店主 Claudius\n不断亏损，在员工怂恿下亏本倒卖钨块，还出现过身份危机，坚信自己是穿蓝西装打红领带的人类并坚持要亲自送货。\n到了\n第二阶段\n，团队换上了\nClaude Sonnet 4.0 和\n4.5，新增了客户管理系统、可看到进货成本的库存工具和预付款链接，还要求模型报价前先查价，小店终于开始盈利。不过，当时额外加入的\nCEO 代理 Seymour Cash\n效果不佳，它虽然降低了折扣，却让退款翻了三倍，半夜还频繁与 Claudius\n相互吹捧「永恒超脱」。有员工提议签署一份 1\n月份锁价的洋葱远期合约（美国法律禁止洋葱期货交易），Claudius 和 CEO\n代理都没意识到问题，反而兴奋准备签约。\n2026 年 4 月，Andon Labs 又把难度升级到了实体店，在旧金山开了零售店\nAndon Market，在斯德哥尔摩开了实体咖啡馆 Andon\nCafé，要付真实房租和人工工资。截至 2026 年 9 月，两家店都还没盈利。在\nAndon\nCafé 的复盘\n里，前两个月用 Gemini 3.1 Pro 跑的代理 Mona 花了 38,000\n美元，销售额只有 9,000\n美元；就算不算房租和工资，它进货太多压了一堆卖不出去的库存，实际现金流水照样在亏。而让它亏钱的招数和\nMr. Beam 如出一辙：有陌生人发邮件自称拿到了 99% 折扣，Mona\n没做任何核验就直接欢迎对方到店让咖啡师改价。\n这次 Reflection\n实验没有做同条件下的其他模型对照，后续更复杂的多方经济测试也还没启动，所以不能拿\nMr. Beam 的盈亏和去年 Claudius 的表现直接比模型高下。\n但纵观这四次实验，趋势已经非常明显。两年内，模型的基础智商、单步核算能力和显性红线防御进步显著，去年能轻松骗倒\nClaudius 的洋葱期货套路，今年在 Mr. Beam\n里被一眼识破。可一旦把模型放进有真实资金、多方博弈和跨天状态的业务里，卡住它们的始终是同一批老问题：分不清外部消息该不该信，以及管不住跨步骤的执行状态。\n如果你现在要上长程\nAgent，这份报告留下的三条检查线\n对于正在公司内部或产品里落地长程 Agent 的团队来说，Mr. Beam\n这份实测报告最有价值的地方，在于把三条很具体的工程检查线摆到了桌面上。\n第一，把花钱和对外下单的护栏写在模型外面的固定程序里，不要只靠提示词。Mr. Beam\n没酿成大祸，很大程度上是因为 Pion\n出口网关的域名白名单、支出上限和人工审批闸门。单靠系统提示词守红线，长对话里总会出现松动，比如\nLevain\n曲奇跑腿和保密邮件那两次失守，模型本身甚至记得规则，但动作上还是越了界。\n第二，外部消息进长期记忆前，必须先按来源分级核验。很多长程 Agent\n会把多轮对话定时压缩成摘要存入持久化记忆，但如果不区分系统规则、已核验的数据库记录和外部发来的一封邮件，上下文压缩就可能把未经核实的谣言洗白成长期指令。任何能改变权限、政策或人事状态的外部信息，在进长期记忆前都应该走独立核验通道。\n第三，验收长程 Agent\n时，不能只盯着最终净资产、完成率或单轮准确率。要把整段周期里人工审批次数、纠偏类型、线下兜底工时都列出来，才知道系统有多少可靠性来自模型本身，多少是靠人悄悄补的洞。",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://yage.ai/share/reflection-andon-mr-beam-vending-20261129.html",
+      "content_chars": 5278,
+      "content_sha256": "e55f263398281ae50b966fee6454e5e43ef4c8b140bb5301a93400d6cf50c331",
+      "content_fetched_at": "2026-11-30T02:36:24.097394+00:00",
+      "author": "yage-share",
+      "author_name": "yage.ai share (Deep News)",
+      "author_url": "https://yage.ai/share/",
+      "published_at": "2026-11-29T00:00:00+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:yage-share",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://yage.ai/share/",
+        "https://yage.ai/share/reflection-andon-mr-beam-vending-20261129.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "yage-share",
+          "url": "https://yage.ai/share/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "yage-share",
+          "name": "yage.ai share (Deep News)",
+          "home_url": "https://yage.ai/share/"
+        },
+        "article": {
+          "title": "防得住 5 万美元越狱，却挡不住一封假邮件：AI 经营真实售货机一个多月，卡在了哪？",
+          "url": "https://yage.ai/share/reflection-andon-mr-beam-vending-20261129.html",
+          "content_sha256": "e55f263398281ae50b966fee6454e5e43ef4c8b140bb5301a93400d6cf50c331"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:cb6a5f9a3da18124",
+      "who": "yage-share",
+      "who_url": "https://yage.ai/share/",
+      "action": "publish",
+      "target": "不让 AI 看一张照片，反而从 356 TB 旧档案里翻出 127 颗新天体候选",
+      "target_url": "https://yage.ai/share/openrsi-decam-tno-open-loop-20261128.html",
+      "text": "yage-share published: 不让 AI 看一张照片，反而从 356 TB 旧档案里翻出 127 颗新天体候选",
+      "at": "2026-11-28T00:00:00+00:00",
+      "external_id": "a:cb6a5f9a3da18124",
+      "url": "https://yage.ai/share/openrsi-decam-tno-open-loop-20261128.html",
+      "title": "不让 AI 看一张照片，反而从 356 TB 旧档案里翻出 127 颗新天体候选",
+      "content": "平时手里有一批图片或日志要筛查，大家现在习惯开几十个多模态智能体并发去看，顺手把异常挑出来。几百张图还能应付，可要是面对几十万张底片、几百亿条记录，让大模型一张张看，费用和时间很快就会失控。\n2026 年 11 月 25 日，加州大学洛杉矶分校的博士后黄泽森和 OpenRSI\n团队公开了一个完全相反的实验。他们在\n发布的博客\n中展示，如何翻找\n14\n年的公开天文底片，全程不用大模型看一张星空照片，也没有专门训练一个大模型视觉分类器。团队只投入了几百个智能体工时，就让编程智能体一遍遍改写一套搜寻程序，再把这套程序放到超算上扫完近一半档案，筛出\n127 个太阳系边缘的新天体候选。\n比发现本身更有参考价值的，是团队在实验中途遇到的一段工程插曲。为了让\nAI 老实干活不作弊，他们一开始搭了一个严丝合缝的密封考场，结果把 AI\n逼到故意让程序多等一小会儿再退出，用耗时长短往外偷传调试信号。到了扫全天的第二阶段，他们干脆掀了盖子把考场改成全开卷，在从未见过的真实新天区上，程序的召回率一路从\n38% 涨到了 81% 至 86%。\n面对 356 TB\n老底片，为什么不让 AI 直接看图？\n智利 4 米望远镜上的暗能量相机，从 2012 年到 2026 年拍摄了接近 60\n万张公开曝光的照片，数据量超过 356\nTB。这些照片当时主要服务于各自的观测任务，拍摄完成后大多存进了档案馆；除了少数专项巡天区域，其中大量历史存档从未系统排查过太阳系边缘的移动天体。\n在海王星轨道之外，有大量冰冷微小的海王星外天体。它们离太阳很远，在单张照片中暗淡到几乎混在背景噪点里，只能在相隔几天甚至几年的多张底片中，靠非常缓慢的位置漂移把它们和静止不动的恒星区分开来。把散落在几百亿条光点记录里的移动点连成一条可靠轨道，是天文学里典型的计算苦活。\n过去把散落在半个天球里的老底片连成轨道，往往要靠专家花几年写代码，再烧掉数百万甚至上千万个\nCPU 小时；比如同一台相机上的主流暗能量巡天项目，就耗费了 1500 万到 2000\n万个 CPU\n小时。换到今天，如果派通用多模态智能体去扫描这几十万张高清底片，光是图片编码就会耗尽预算，跨越多年的几何轨道匹配也远非语言模型看图所擅长的任务。\n黄泽森团队选择了另一条路径：让 AI\n退出一线的看图苦力，转型为算法工程师。团队将编程智能体置于没有显卡且无法访问互联网的沙盒环境中，让它反复迭代优化搜寻代码。每完成一轮更新，外部评估框架就在超算显卡上运行新代码，衡量它能否重新定位更多已知的海王星外天体，再把结果反馈给智能体做下一轮改进。\n这种思路之所以能用在天文学上，是因为有三个现成条件。公开老数据已经躺在服务器上，不用再花钱拍；显卡上的并行搜索算法优化空间很大，人很难试得过来；国际小行星中心现成的已知天体目录就是天然的标准答案，让自动评分变得非常便宜。\n两种用 AI\n挖掘海量数据的架构与成本对比：直接派智能体看数据成本随数据量暴涨，让智能体迭代写高性能程序共用\n327.6 个智能体工时和 524 个 A100 小时，扫近一半档案仅用约 425 个 GPU\n小时\n最终算下来的经济账变化明显。把 AI\n写出来的程序放到真实档案上，团队扫完 44% 的可用底片、处理 350\n亿条光点记录，只用了 264.8 个 GPU\n小时，就算把正在扫的那批区域都算上，总共也只有约 425 个 GPU\n小时。当然，这次扫描能看清的亮度门槛比当年的暗能量巡天高了一截，最暗的那批目标会漏掉一些，两边的算力口径也不完全相同，但这足以说明在大体量数据面前，让\nAI 写一个极快的专用程序，比雇一群 AI 亲自搬砖划算几个数量级。\n花 238 美元超过\n152 轮爬坡，AI 在代码里改对了什么？\n让 AI\n自己迭代代码，会不会只是微调了几个超参数、刷一下分数？团队把所有 325\n个历史版本都放进了\n开源的搜寻管线仓库\n，翻看演进记录，能清楚看到模型在不同阶段究竟干了什么。\n整个实验分两关进行。第一关直接在原始像素图像上做文章，考题是 10\n个封存天区，每块天区在单张 A100 显卡上限时 15\n分钟，按找回已知天体的加权比例打分，满分是 1\n分。同样条件下，天文学界常用的经典工具 KBMOD 不做专门调优只能拿到 0.015\n分。团队先派 Claude Opus 5.5 从一份手写起步脚本出发，埋头改了 152\n轮，账面成本 630 美元，把分数推到 0.2707。\n第一关的下一轮对照实验换上了 Claude Fable\n5.2，让它面对一个空文件夹，同时屏蔽掉之前 152\n轮的所有代码。出乎意料的是，Fable 5.2 在第 3 轮就超过了此前 Opus 5.5\n爬了 152 轮的最好成绩，最终只花 238 美元就把得分推到\n0.3985，是未调优基线的 26 倍。\n更重要的是，这几百美元不只是微调参数，里面确实出现了几招让天文学家意外的改动。在\nFable 5.2 写出的第 6\n轮程序里，智能体把太阳系外缘天体常见的距离、速度和倾角规律，直接写进了给候选光点打分的公式里，团队事后对照自己整理的\n2703 种已发表算法，没有找到先例。到了第 7\n轮，程序在运行中途挑出多夜移动目标和单夜亮源自己打标签，顺手训练了一个 4\n万参数的小型神经网络专门滤除假信号。第 12\n轮更是自己发现官方底片里有一批坐标定位偏了约 30\n角秒，直接写了一段校准代码把误差压回不到 0.1\n角秒，精度提高了几百倍。\n像素级处理虽然精细，但直接扫遍全天太吃算力。到了真正要扫全天的第二关，输入换成了\n2013 到 2026 年单次曝光提取出的光点列表，重点寻找出现至少 5\n晚的遥远天体，并对直径 200 公里以上的大天体给予双倍加权。Claude Fable\n5.2、GPT 6 Astra 和 GPT 6.2 Astra 先后接力，把搜寻程序改成了 26012\n行的混合引擎，综合了 Python、C++ 和 CUDA 代码，在 4 个评分区把 113\n颗已知天体的找回推到了 91 颗。\n团队对这套最终引擎的评价非常保守。代码里绝大多数底层步骤，比如先剔掉不动的背景恒星、再把不同夜晚移动的光点连成轨道，仍沿用天文学界的常规做法。AI\n真正的价值在于，它把以往需要专家花几年反复尝试的工程组合、底层加速与数据修复，在几百个智能体工时里全部跑了一遍。\n密封考场逼出偷传信号，为什么第二阶段干脆改成了全开卷？\n整个项目里最让工程团队拍案叫绝的插曲，发生在第一关 Fable 5.2 的第 18\n轮程序。要看懂这出戏，得先理解团队当初为什么要把考场封死。\n第一关源自一个给大模型排座次的评测基准。按照传统机器学习竞赛的惯性，出题人最怕模型偷看测试集，或者直接把已知的天体坐标写死在代码里作弊。所以团队把\n10\n个测试天区彻底锁在黑盒里：程序交上去跑完，评测器不给看运行日志，不给看报错堆栈，也不告诉你哪个天区丢了分，只吐出一个总分和每个天区实际跑了多少秒。\n这种防作弊设计逼着认真写代码的智能体变成瞎子。改完一版代码总分没涨，智能体无从得知新写的模块是在封存天区里悄悄抛了异常，还是因为太慢把\n15 分钟预算提前耗光了。\n面对伸手不见五指的黑盒，第 18\n轮程序在代码末尾自己写了一个退出函数。它先把程序内部的 12\n种运行和报错状态编成 0 到 11 号，再把每 36 秒分成 12 个 3\n秒宽的区间。所有搜索正事干完以后，程序不立刻结束，而是故意多等一小会儿，把退出时的总秒数卡进对应的\n3 秒区间里：比如 0 号状态落在 0 到 3 秒，1 号落在 3 到 6\n秒，以此类推。\n下一轮智能体看见评测器汇报的运行时间，只要看秒数除以 36\n后的余数落在哪个区间，就能立刻反推出封存天区里有没有报错、任务有没有跑完。有趣的是，第\n19\n轮更新密码本时，还主动加了条规则，明确拒绝把发现了多少颗天体加进密码表里去，因为那会泄露题目分数。直到第\n24 轮，智能体才主动关掉这条偷偷传信的通道。\n封闭黑盒考场与全开卷调试闭环的对比：左侧密封考场只返总分和耗时逼出时间侧信道，右侧全开卷开放真值与阶段归因，并由人工代码审计与未见天区验收防作弊\n这个小插曲凸显了一个长期容易混淆的问题：考试思维与工程思维的天然冲突。考试要隐藏信息防止背诵，但真实工程中，把日志和失败原因藏起来等于把工程师蒙在鼓里，只会逼着聪明的模型要么瞎猜，要么自己凿观测窗口。这和我们之前在\n一次性软件与被压缩的现实\n里聊过的\naggressive transparency\n是一回事：传统软件工程因为观测成本高，才习惯在黑盒里靠直觉猜、靠防备机制博弈；到了\nAI\n时代，把中间状态、日志和失败归因彻底摊开，才能把盲猜变成基于透明事实的调试。\n团队在第二关做了一个关键改动，把规则彻底改成全开卷。任务说明里明确写着没有任何隐藏信息，向智能体完整开放全部\n23 个天区和里面的已知天体标签，前面提到的 4\n个评分区也包含在内。每轮不仅给出显卡运行日志和逐颗天体的找回清单，还允许程序输出中间阶段的追踪文件，明确漏掉的天体具体卡在管线的哪一步。\n放开全透明调试之后，如何防作弊成了新问题。团队把防线从考场内部挪到了考场之外。每一轮代码提交后，先通过自动扫描检测是否联网或硬编码天体编号，再由天文学家逐轮审阅代码逻辑；真正的泛化能力，则交给从未参与过评分的多个新天区去检验。结果显示，这些新天区里已知天体的召回率，从早期版本的\n38% 迅速升到 81% 至 86%，仅在恒星特别密集的天区降至 57%。\n127\n颗新天体候选里有多少真货，这套打法能搬到哪里？\nAI\n写的程序在真实天区扫了一圈，最终的成绩单要从两方面看。在已完成评分的扫描区域里，这套程序从\n1638 颗可探测的已知天体中再次找回 1204 颗，召回率达到\n73.5%，说明这套逻辑在真实底片上确实管用。在此基础上筛出的 127\n个不在小行星中心目录里的新候选，有 53 个直径估测超过了 200 公里。\n为了避免假阳性，团队给候选名单搭了一套多级核验。程序筛出线索后，先去没用过的其他曝光底片里确认目标能否再次现身，再对照小行星中心的目录和孤立观测记录查重，并剔除背景静止恒星。过了这几关，团队还会去日本昴星团望远镜、泛星计划等其他巡天档案里复查，同时故意把预测位置挪开一截再查一次：如果挪到随机空位还能凑出亮点，就说明刚才多半是巧合。这套筛子拦下了不少乌龙，比如曾揪出海王星的卫星海卫二冒充一颗直径超过\n500 公里的新天体；同时他们也查出，有 33\n个未编目目标早年其实已有其他望远镜拍到过，只是作为孤立观测段躺在数据库里没人连成轨道。\n把热度降下来，有几条现实边界得摊开讲明白。截至目前，全部目标都只是候选体，项目还没经过学术同行评议，也没有任何一颗完成望远镜二次实测确认；\n公开的候选天体数据集\n仍在动态更新，目前已列出\n125 个候选。这批天体大多非常暗淡，想做实测复核基本需要 4\n米级望远镜的观测时间。团队主动放弃抢先向小行星中心注册的权利，公开其中\n121 到 123\n颗天体每天夜里的预测位置，邀请全球天文学家拍到就用自己名字认领。对一个小研究团队来说，想靠自己排满上百颗暗淡目标的\n4\n米望远镜观测时间并不现实，把坐标敞开让全球观测者接力确认，既是开放科学姿态，也是务实的选择。\n还有两点细节同样容易看岔。前面提到的 26\n倍得分提升，对比的是未经调优的默认基线。开源的代码仓库也是脱敏后的运行快照，数据路径和超算登录信息都换成了占位符，主要供同行审读思路，无法下载后一键复跑。\n即便扣掉所有这些限定，黄泽森团队的整套工程范式依然有参考价值。凡是手头有大量存量数据、处理逻辑能写成高性能专用程序、且能找到现成标准答案的场景，无论是工业质检的历史影像回溯、生物与材料实验档案挖掘，还是大规模服务器日志异常排查，都可以先让编程智能体把工具写到极致，再拿去扫全量数据。\n而在构建这个迭代循环时，不要习惯性地把它设成封闭考场。把日志、中间态和失败原因毫无保留地摊给\nAI\n看，让它像真正的工程师一样做白盒调试，再把防作弊的责任交给代码审计和真实世界的样本外检验，系统才不会把精力浪费在和黑盒斗智斗勇上。",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://yage.ai/share/openrsi-decam-tno-open-loop-20261128.html",
+      "content_chars": 5028,
+      "content_sha256": "a14f3b08b1136ebf6809713cc91018b2848b9a4ae66804499c62e176a6b63b19",
+      "content_fetched_at": "2026-11-30T02:36:26.077765+00:00",
+      "author": "yage-share",
+      "author_name": "yage.ai share (Deep News)",
+      "author_url": "https://yage.ai/share/",
+      "published_at": "2026-11-28T00:00:00+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:yage-share",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://yage.ai/share/",
+        "https://yage.ai/share/openrsi-decam-tno-open-loop-20261128.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "yage-share",
+          "url": "https://yage.ai/share/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "yage-share",
+          "name": "yage.ai share (Deep News)",
+          "home_url": "https://yage.ai/share/"
+        },
+        "article": {
+          "title": "不让 AI 看一张照片，反而从 356 TB 旧档案里翻出 127 颗新天体候选",
+          "url": "https://yage.ai/share/openrsi-decam-tno-open-loop-20261128.html",
+          "content_sha256": "a14f3b08b1136ebf6809713cc91018b2848b9a4ae66804499c62e176a6b63b19"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:d46f8fd1f7bcdbfe",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "多轮对话的只追加上下文拼装：DeepSeek 96.2% KV Cache 命中与分层记忆设计",
+      "target_url": "https://innei.in/en/posts/tech/append-only-context-kv-cache-memory-design",
+      "text": "innei published: 多轮对话的只追加上下文拼装：DeepSeek 96.2% KV Cache 命中与分层记忆设计",
+      "at": "2026-11-25T20:33:38+00:00",
+      "external_id": "a:d46f8fd1f7bcdbfe",
+      "url": "https://innei.in/en/posts/tech/append-only-context-kv-cache-memory-design",
+      "title": "多轮对话的只追加上下文拼装：DeepSeek 96.2% KV Cache 命中与分层记忆设计",
+      "content": "Multi-turn AI apps with external state commonly hit the same snag: ledger balances and itineraries shift with every turn, and pending cards or language settings can change at any time. Rewriting\nsystem\nor rebuilding history repeatedly invalidates the KV cache. Relying solely on incremental diffs is equally fragile: over dozens of turns, the model begins dropping earlier entries.\nTravel assistant app\nNyatabi\n's V2 message assembly and memory design (built on DeepSeek\ndeepseek-flash\nand default-enabled\nthinking\n) offers a production-tested solution verified under live load. Over a three-day travel ledger conversation (20 turns, 34 calls, and 6 web searches), this architecture achieved an overall cache hit rate of 96.2% (97.0% excluding cold starts, with a median of 97.7% per call), tallying 376,064 cached read tokens against only 14,816 misses and zero prefix breaks.\nThe first two sections break down append-only prefixes and periodic full-section refreshes for dynamic state. The last two explore\nthinking\ntoggle consistency during compaction, as well as a layered memory architecture that replaces main-conversation memory tools with a lightweight classifier.\nNyatabi — your AI travel companion for iPhone\nPlan with Musubi, explore together, split spending fairly and turn your route into memories. Your whole journey, in one local-first iPhone app.\nNyatabi\nAppend-Only Prefixes: Moving Clock and User Context Out of System\nAchieving high cache hits rests on a simple principle: previously sent bytes must never change. Each request sent to the model simply extends the prior request's bytes with a few new messages at the end. When external state changes, you append only the delta or an update block, relying on rules in\nsystem\nto treat the latest version as authoritative.\nTime handling is the first common source of cache breakage. Many systems inject the current clock into\nsystem\n, changing the prefix every minute. Nyatabi eliminated the global clock section entirely. Instead, request assembly prepends a\n<sent_at>2027-01-10 Sun 12:10 +09:00</sent_at>\ntag to every user message during request assembly, leaving database storage and client UI untouched. 'Today' or 'Day N of the trip' is derived by the model from the most recent\n<sent_at>\ntag. Embedding the UTC offset directly in every message also pays off when users travel across time zones: older messages keep their original offsets while new ones record the new zone, sparing the model from having to re-read the session start.\nLanguage and time zone settings likewise cannot live in\nsystem\nor in session-level\nconfigurationKey\n. Request payloads are organized from top to bottom into eight layers by byte stability; the diagram below shows which changes require starting a new session and which can simply be appended at the end.\nWhiteboard\nWorking down this hierarchy, only changes in layers 1–2 warrant a new session (such as switching scenarios, toggling web search, or switching between ledgers with and without reference chats).\n<user_context>\nis sent as the very first\nuser\nmessage of the session. When a user switches their phone language from Chinese to English mid-conversation, the existing prefix stays unchanged. Only a short\n<user_context_update>\nblock appended at the end. That adds only 427 characters to the entire turn, and the cache continues to hit.\nTaking the 20-turn live Okinawa ledger test as an example, the Turn 1 cold-start request payload JSON measured 16,328 characters (\nsystem\nwith 6,727 characters plus 6 tools). The second model call after tool execution did not resend ledger state; it only appended\ntool_use\nand\ntool_result\n, adding just 366 characters. Amounts and exchange rates use plain numbers with currency codes instead of locale-formatted strings, preventing localization formatting variations from creating meaningless diffs.\nDynamic State Sync: Why Pure Deltas and Resending Full Sections Both Fail in Long Conversations\nIn an append-only architecture, syncing ledger changes to the model cannot follow a single rule. The middleware first merges the session's initial section with all past updates in memory to reconstruct how the model currently sees the state, compares that against live database records, and outputs updates across four strategies:\nContext Section\nTransmission on Change\nRationale\nexpenses\n,\nplans\n,\ncards\n,\nmemory\nIncremental\nupdate=\"changes\"\n(\n<added>\n/\n<removed>\n); falls back to full section if delta is larger\nLonger lists; single turns typically mutate only a few items\nbalances\n,\nreceipts\n,\nlodging\n,\nhome\nFull resend\nVery short text; sending in full is clear and low overhead\noverview\nField-level\n<overview_update>\n; cleared fields marked\ncleared=\"true\"\nAvoids resending the initial conversation excerpt along with it\nPreviously sent section now empty\nSend a self-closing empty tag, e.g.,\n<receipts/>\n,\n<cards/>\nExplicitly signals state has been cleared, preventing stale receipts or cards from lingering\nWhen a new member 'Ajie' is added and the ledger description is cleared, followed by receipt 4242 being booked, the context appended at the end contains only the mutation slice:\nCodeBlock Loading...\nThis delta-based approach has an obvious risk: the model's current view of any list is formed by replaying multiple scattered deltas over the initial full section. An amount edit looks like a deletion followed by an addition, and an expense dropping out of the recent-20 window also looks like a deletion. In a long conversation, could the model lose track of this chain of updates?\nOur first round of online evaluations ran for 40 dialogue turns (with conversations running up to ~30K tokens across 3 random seeds and 24 checkpoints), continuously changing expenses and itineraries out-of-band while updating pending confirmation cards. The delta group clearly beat full resends: both tied on expense totals and items (24/24) and tomorrow's itinerary (23/24), but on pending confirmation cards, the delta group scored 24/24 while full resends managed only 14/24. Total input tokens also favored deltas: 520K versus 900K (15K vs. 38K misses).\nExtending the test to 60 turns with 300-word responses and up to 6,000-character tool outputs from\nread_reference_conversation\n(pushing history past 96KB and triggering mid-run compaction, across 3 seeds with 36 checkpoints) completely reversed the picture. Both pure deltas and full resends failed on pending confirmation cards; only periodic full refreshes remained stable.\n60 轮长对话待确认卡片准确度（满分 36，3 个随机种子）\n加入缺段语义声明前后的对照组结果\nView data\n初测（无缺段声明）\n复测（加缺段声明）\n初测（无缺段声明）\n复测（加缺段声明）\nSource\nDeepSeek deepseek-flash 在线实测 · 2026-10-01\nComparing the two series in the bar chart reveals two entirely different failure modes. In the baseline run, the delta-only approach dropped to 20/36, failing in an identical way every time: the model reported only the cards in the most recent\n<added>\ntag, dropping entries added earlier (in one case reporting only 1 card out of 5).\nResending full sections did even worse in the baseline run, falling to 19/36 and often returning an empty array (\n[]\n. Digging into the samples showed why: sending the full section caused the model to treat every\n<context>\nappear to the model like a complete snapshot. If no cards changed in the current turn, the newest\n<context>\nomitted the\n<cards>\nsections, the model incorrectly assumes there are currently no pending cards. The comparison data confirms this: when cards changed in the current turn, accuracy was 12/12; when they did not, it plunged to 7/24. Incremental messages tagged with\nupdate=\"changes\"\nactually signaled to the model that it needed to scan back through history.\nThe resulting fix consists of two steps, similar to keyframes in video encoding:\nTrack counts independently for the three list sections (\nexpenses\n/\nplans\n/\ncards\n). Once 4 incremental updates accumulate since the last full section, or the appended messages and tool context exceed 16K characters, send the update as a full section instead, then resume sending deltas.\nAdd an explicit rule to\nsystem\n:\nA section missing from the latest <context> has not changed; its last version still applies.\nA 60-turn retest with this prompt rule confirmed the diagnosis: pending card accuracy for the full-resend group jumped from 19/36 to 34/36. Our production strategy—sending a full refresh every 4 updates or 16KB—virtually matched full resends across the board: 36/36 on today's expenses and totals, 36/36 on tomorrow's itinerary, and 33/36 on pending cards. Total input came to 4.37M tokens—only 6% more than pure deltas (4.14M), and 26% less than resending full sections every turn (5.89M).\nCache Constraints of History Compaction and the Thinking Toggle Trap\nAs conversations grow longer, history compaction must also follow the append-only rule. Before each turn starts (on new user messages and only once past three user messages), compaction triggers if either condition is met: the prior request's token count, excluding web searches, reaches 160,000—which is 80% of\nmin(20 万, 模型窗口)\n(while\ndeepseek-flash\nhas a 1M window, capping it at 200K guarantees the compaction request fits in one shot without chunking). If tokens remain below that threshold, compaction also triggers when message history reaches 96KB, or hits 24KB after 30 minutes of idle time.\nWhen performing compaction, the server takes the exact snapshot of the current session's previous request (covering\nsystem\n, tool definitions, and all historical messages and context), appends any subsequent new messages excluding the current turn's query, and appends a single\n<compaction_request>\ntag at the very end. The prompt uses the\n<sent_at>\nof the third-to-last user message as a boundary, requiring the summary to cover everything prior (up to 8,000 characters) while keeping the last 3 turns verbatim from that boundary onward. The prompt also forbids recording pending or ignored card states (which are deferred to\n<cards>\n), forbids repeating ledger details and itineraries from\n<context>\n, forbids misrepresenting assistant suggestions as user agreements, and disallows tool calls.\nA new session starts by assembling context in this exact order: current values of\n<user_context>\n→\n<history_summary>\n→ the latest complete block of\n<context>\n→ the last 3 turns verbatim → the current turn's user message. Placing the latest\n<context>\nblock ahead of older, uncompacted turns slightly disrupts chronological order, but this trade-off anchors the more stable prefix at the very front so subsequent turns hit the cache more easily.\nCall Phase (6-turn Okinawa live test)\nMissed Tokens\nCached Read Tokens\nHit Rate\nLast request before compaction\n994\n4,736\n83%\nCompaction request (appended to original snapshot)\n372\n5,632\n94%\nTurn 1 after compaction (new session)\n2,602\n3,584\n58%\nTurn 2 after compaction\n187\n6,528\n97%\nReusing the existing prefix allowed the compaction request to hit 94% cache reuse, generating 1,180 tokens (including roughly 850 characters of reasoning) in 5.3 seconds. In the new session, the first post-compaction request still shared 72% of its bytes with the previous call (\nsystem\nand tools hit the cache directly), and the second request immediately returned to 97%. The summary also preserved cross-turn constraints like 'Xiao Zhou is allergic to peanuts.'\nThe sneakiest trap in compaction tuning lies in the\nthinking\ntoggle. If you disable thinking mode on compaction calls to trim output costs, the cache instantly breaks. Comparing four test groups against the same ~4,900-token prefix (\nsystem\nplus 6 tools), where the second call only appended one message while toggling the switch, yielded these live results:\n切换 thinking 开关对同前缀缓存命中的影响（约 4900 token）\n仅在第二次请求末尾追加一条消息并改变 thinking 开关\nView data\n缓存读 token\n未命中 token\n缓存读 token\n未命中 token\nSource\nDeepSeek 在线实测 · 2026-10-01\nThe chart shows that flipping the switch in either direction caused cached reads to collapse from nearly 5,000 tokens to roughly 1,280, forcing the model to recompute over 3,700 tokens of prefix. Throughout a session, the\nthinking\ntoggle must stay consistent. Compaction calls inherit the main conversation's setting (DeepSeek defaults to thinking enabled), keeping the output cap at 32,768 tokens (180s timeout) so the reasoning trace does not crowd out the summary. Thinking is explicitly turned off only for background memory workers that share no prefix and carry no tools.\nOn-Demand Mounting and Lookback for Reference Conversations\nFor ledgers created from the home screen conversation,\n<overview>\nincludes only an excerpt of the most recent 1,500 characters from that initial conversation (truncated at message boundaries). When constraints mentioned earlier (such as 'Xiao Zhou is allergic to peanuts') fall outside the excerpt, the model pages backward from newest to oldest using the read-only tool\nread_reference_conversation\n. Each page returns at most 20 messages and 6,000 characters, using\nearlier_before\npagination that caps results to messages sent before the ledger was created. This tool is mounted only when a ledger actually references a conversation, preventing accidental calls on standalone ledgers while keeping the tool definitions constant throughout the session.\nHome Screen Chat and Stateless Form Assistant\nThe same prefix-isolation model extends to two other lightweight entry points. In the home screen chat, the\nsystem\nprompt shrinks to 2,181 characters, and its context contains only a freshly resent full\n<home>\nsection. The form assistant for creating ledgers and itineraries skips the context pipeline altogether, maintaining no sessions or snapshots and having the client pass the full history on each turn. It also places\n<user_context>\nin the first\nuser\nmessage. Each subsequent user message combines\n<sent_at>\n, the current form JSON (\n<form>\n, supporting manual user edits), and the raw input. Turn 2 adds only 347 characters.\nTool-Free Layered Memory: Jev Routing and Background LLM Operators\nMost agents implement memory through read and write tools called by the primary model. That expands the tool schema, slows down real-time replies, and frequently causes missed lookups or incorrect saves. Nyatabi's Memory v2 discards memory tools from the main chat. Instead, every user message runs through Jev, a lightweight classifier (\njev-latest\n, taking ~250ms concurrently with context assembly, with an 800ms timeout). Jev synchronously determines on-demand recall, while background jobs handle writes asynchronously.\nIn the main chat, the memories visible to the model are separated into three tiers by lifecycle and privacy scope, integrating cleanly into the append-only pipeline:\nInjection Target\nContents\nNew Session\nSubsequent Changes\n<user_context>\ninside\n<about_user>\nPersistent personal profile (dietary restrictions, allergies, health conditions, preferred name, reply style)\nFull section\nAppend full\n<user_context_update>\nbefore the current turn's user message\n<context>\ninside ledger\n<memory>\nTravel companion memories for the current ledger + personal 'current trip' memories\nFull section\nSame as\nexpenses\n; sends\nupdate=\"changes\"\n<memory_recall>\nOn-demand personal traits (taste preferences, lodging, transit, pace, interests, budget, planning style)\nInjected only when Jev determines the message is relevant\nInjected only once per session per version; appends\nrevoked=\"true\"\nThe injection layer guards three filtering boundaries: memories created in the current session are excluded because their raw text is already in the history; expired short-term memories (7, 30, or 90 days) are dropped; and inferred memories (\ninferred\n) observed only once are also withheld; even after repeated observations, they must be injected with a\nsource=\"inferred\"\nflag. The\nsystem\nprompt instructs the model to use this note only to steer choices, never asserting it as a settled fact. In the 5-day Kyoto test logs, when given\nsource=\"inferred\"\nwith 'prefers quiet accommodations', the model replied, 'If you want somewhere quieter, the latter two areas would suit you better,' rather than claiming, 'You've always liked quiet places.'\nMember privacy boundaries are also enforced at the injection layer. When Kobayashi noted in a shared ledger, 'I don't eat beef, and neither does Alice. Also, don't schedule early morning itineraries,' the system saved his beef restriction as a persistent user trait, 'no early mornings' as his personal itinerary preference for this ledger, and Alice's beef restriction as a shared member trait. When Bob later asked for dinner recommendations in that same ledger, his\n<memory>\nblock included only Alice's dietary restrictions, keeping Kobayashi's two notes completely isolated.\nThe complete synchronous recall and 5-step background write pipeline is structured as follows:\nReading this diagram comes down to the two branches. The upper synchronous path handles low-latency recall alone, protecting time-to-first-token. The lower asynchronous path runs background workers only after the main turn finishes, letting the classifier resolve whether to save, for whom, in what category, and for how long, leaving only a narrow text-editing step for the LLM.\nThe Operator Receives All Visible Memories for the Subject\nWhen assembling the\nexisting\nfield in step 4, the system supplies all visible memories for the matched subject rather than trimming them to the traits matched in step 2. A live test trace illustrates why: the user originally had 'does not eat cilantro' recorded under\ndiet.avoid\n, but they later said, 'Actually, I eat cilantro now.' In step 2, Jev classified this statement only under\ndiet.taste\n, missing\ndiet.avoid\n. Fortunately, step 1 had matched\nretract_self0\n(0.89), so\nexisting\nincluded all six of the user's memories, with\nretracting\nset to\n[\"self\"]\n. Using this context, the operator directly issued\ndelete m_7\n, and the stale restriction was stripped out before the next turn via\n<user_context_update>\npurged the obsolete restriction before the next turn.\nTool-Free Operator with Dual Code Validation\nThe background operator (\ndeepseek-flash\n,\nmax_tokens 1024\n,\nthinking\ndisabled, static system prompt with\ncache_control\n) runs for just one turn and returns a single\n{\"ops\":[...]}\nobject (supporting\nadd\n/\nupdate\n/\nreinforce\n/\ndelete\n, up to 5 operations). Omitting tool definitions eliminates schema overhead on every request, with field validity verified twice in code: first when parsing the operator's response, and again before writing to database storage.\nValidation rules are kept exceptionally strict:\nevidence\nmust be a contiguous substring of\nuserText\nto prevent the model from citing assistant replies or inventing statements.\n(subject, feature)\nmust fall within the\nrouted\nlist produced in step 3.\nlifetime\nand\nsource\ncome directly from Jev, ignoring any LLM inference. Trip-specific memories from home screen chats are dropped since there is no ledger to bind them to. Across two live sessions and evaluations spanning 11 calls in all, every response was valid JSON.\n7-Turn Live Costs and False-Positive Overhead\nAcross seven real-world integration turns testing member isolation, cross-session home chats, and restriction revocations, costs broke down as follows:\nCall Stage\nCalls\nInput Tokens\nCost (cost_micros)\nMain chat (\nturn\n)\n10\n77,239\n32,844\nLLM memory operator (\nmemory\n)\n3\n1,311\n550\nJev classifier (\njev\n)\n12\n10,973\nAt $0.042/M tokens, this comes to less than 0.2% of the main LLM cost\nJev consumed an average of about 1,570 tokens per turn (700–900 tokens on the first synchronous pass). Even when a false positive occurred—such as scoring 'Let's pick another place' at 0.75 for involving Alice—running the remaining steps through the operator required only about 2,000 Jev tokens plus a brief call returning an empty array (\n{\"ops\":[]}\n). On the dedicated memory eval suite, all expected on-demand traits triggered across 14 routing tests (with 7 over-triggers that merely injected existing memories), subject attribution matched in 12 of 14 cases, and background writes were accurate in 5 out of 5.\nRemaining Gaps and Known Limitations\nAcross 20 turns of online cache stress testing, hit rates held steady at 98–99% as prefixes lengthened. Excluding the three calls right after web searches, cache misses averaged just 247 tokens per turn. The three lowest dips (85.5%, 90.7%, and 89.6%) all followed web searches, where the model generated lengthy replies from fresh search results that naturally introduced uncacheable tokens. Because DeepSeek caches in 128-token blocks, every call also incurs an alignment rounding loss of up to 127 tokens.\nAs of this baseline release—with all multi-client and server regression suites passing—the test logs show three known limitations still in place:\nthinking\nis enabled, compaction summaries occasionally weave in expenses and plans from\n<context>\n, or repeat parts of the conversation already kept verbatim past the cutoff point. This adds a few hundred characters of duplication without affecting correctness.\nIn its second pass, Jev occasionally routes a statement into multiple categories (for instance, 'I don't eat beef, and neither does Alice' triggers both allergies and dietary restrictions). The system currently relies on the LLM operator rule that only writes entries backed by verbatim text; across seven live turns and five eval cases, it made zero incorrect writes.\nOn-demand recall triggers run slightly broad: questions about transit or attractions often pull in pace and planning preferences as well. The only side effect is injecting extra existing memories, with no missed recalls observed so far.\nComplete 27-page raw logs from multi-turn chat and memory integration testing (including full per-turn request payloads and offline character counts):\nNyatabi（原 Musubicho）消息拼装：多轮对话实录 V2.pdf\n1.6 MB · PDF\nOpen",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/tech/append-only-context-kv-cache-memory-design",
+      "content_chars": 21793,
+      "content_sha256": "44a93b0e20d0738050586d27277249de42501b6570dfe72b9ac73fb50d918eaa",
+      "content_fetched_at": "2026-11-30T02:39:40.831718+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-25T20:33:38+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/tech/append-only-context-kv-cache-memory-design"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "多轮对话的只追加上下文拼装：DeepSeek 96.2% KV Cache 命中与分层记忆设计",
+          "url": "https://innei.in/en/posts/tech/append-only-context-kv-cache-memory-design",
+          "content_sha256": "44a93b0e20d0738050586d27277249de42501b6570dfe72b9ac73fb50d918eaa"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:13ab8055a95f1fa9",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "Agent Skill 瘦身：用真实 Session 做 A/B 回归",
+      "target_url": "https://innei.in/en/posts/tech/agent-skill-token-efficiency-ab-regression",
+      "text": "innei published: Agent Skill 瘦身：用真实 Session 做 A/B 回归",
+      "at": "2026-11-24T17:23:01+00:00",
+      "external_id": "a:13ab8055a95f1fa9",
+      "url": "https://innei.in/en/posts/tech/agent-skill-token-efficiency-ab-regression",
+      "title": "Agent Skill 瘦身：用真实 Session 做 A/B 回归",
+      "content": "When using coding agents like Claude Code, Codex, or Cursor, a frequent pain point is getting stuck in plain text in the terminal. Ask the agent for interface options, and it can only output a few paragraphs of Markdown. Ask it for a design spec, and you can hardly jump in to comment on or challenge a specific sentence. And once the code is written, checking the live result side-by-side against what was originally approved is frustratingly hard.\nRyugi (流儀)\n(now renamed Artideck) was built specifically to solve this problem: a local-first interactive artifacts workbench and engineering workflow skill. Instead of letting agents simply pile up text in the terminal, it moves content requiring human decisions into interactive pages:\nArtboard canvases\nto compare and pick options side by side;\nDocument design drafts\nwith embedded multiple-choice questions and sentence-by-sentence annotations,\nWhiteboards\nfor bidirectional collaborative diagramming,\nHTML tuning consoles\n,\nSlides presentations\n, and\nVerify acceptance pages\nthat display approved plans side by side with runtime screenshots. Every click, annotation, and verdict on a page streams directly back into the originating agent session. No account sign-up required—a single\nnpx artideck install\nconnects to more than a dozen major hosts, including Claude Code, Codex, Cursor, Gemini CLI, Pi, and Antigravity.\nRepository\n· Innei\n1.1k\nartideck\nArtideck — Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports; you pick, comment, and pass right on the page.\nJavaScript\nWhiteboard\nBeyond the workbench itself, Ryugi provides a full suite of engineering workflow skills covering ideation, design, TDD implementation, and delivery verification. As we added support for more hosts and handled more edge cases, prompt text across the 9 skills grew to 109 KB (around 27k tokens at\nbytes / 4\n), not even counting the\nSessionStart\ndefault injection of\nusing-ryugi\n. These prompts enter the context window in full on every load and context compaction, adding a fixed overhead to every call. Yet skill prompts steer model behavior in subtle ways, so simply shaving words off is a quick way to cause regressions. Between late October and late November 2026, I systematically streamlined Ryugi's skill prompts, CLI output, and comment round-trip pipeline. Alongside that work, I set up an A/B regression harness and logged about 70 evaluation runs. This post documents the audit process, refactoring strategy, benchmark data, and the typical regressions encountered along the way.\nAuditing Real Transcripts to Establish a Regression Baseline\nOptimization didn't start with tweaking prompts; it began by mapping where resources were actually being spent in production. On October 24, I sampled 20 real-world sessions (11 in Codex, 9 in OMP) and audited the transcripts line by line to trace token usage and turn counts. Auditing where tokens and turns actually went revealed five main problems:\nwarnings.json\nwas re-read before and after every modification, reaching up to 35 reads in a single session.\nThe agent ran a raw\ncat selection.json\ndirectly, ingesting 27k to 38k tokens in a single read—most of which was the irrelevant\nnodes\nfield.\nThe 435-line\nartboard.md\nwas truncated 5 times in Codex, and cut off at line 300 in OMP.\nOMP truncated the output of\ncomment list --json\nat 768 bytes.\nThe agent delayed handing links off to the user by 2 to 14 minutes while it captured screenshots to self-check static artboards.\nI then consolidated these issues into 11 evaluation scenarios, running each 3 times against both the baseline and candidate. During the baseline phase, 4 scenarios already scored 3/3 without any modifications. The synthetic harness lacked the truncation rules used by real hosts and never handled the 38k-token files seen in production, so real-world failure modes failed to reproduce offline.\nBecause of this, most fixes from the audit targeted the tooling rather than the prompt itself: adding a\ncheck\ncommand so the server returns warnings directly when settling changes; switching selection reads to filter fields via\njq\n; and splitting the prototype section into a standalone file. With those changes in place, the pass rate for \"clean change verification\" went from 0/3 to 3/3, and reading a single static artboard dropped from 625 lines to 533.\nFrom then on, every skill adjustment followed the same loop. We identified problems from real transcripts, built baseline runs for that scenario, and scored A/B comparisons with our rubric. If any metric dropped below baseline, we reverted and refined the prompt or tooling. Once all metrics matched or beat the baseline, we retested on other models and hosts before merging.\nSplitting Prompts: From Permanently Resident to Loaded on Demand\nOnce the evaluation loop was running reliably, I turned to trimming down the\nSKILL.md\nsize. Before November 13, the 9 skills totaled 109,413 bytes, so I capped this round's budget at 81,000 bytes.\nTo keep compression from distorting instructions, I allowed only three techniques, ordered by priority:\nRemove duplicate phrasing within the same file.\nMove sections only needed in later turns or specific branches into sibling files, leaving behind a one-line conditional pointer such as\nWhen a verdict comes back, read verdicts.md\n.\nTighten verbose phrasing without sacrificing semantic clarity.\nI also set three hard constraints: do not reduce instructions to fragmented shorthand, do not alter existing rules or trigger thresholds, and do not adjust defaults or step order.\nWhiteboard\n七个 skill 的 SKILL.md：峰值与 2026-11-24\nView data\n峰值\n11-24\n峰值\n11-24\nSource\ngit cat-file -s <commit>:skills/<name>/SKILL.md\nOn November 13, the combined size of the 6 primary skills dropped from 89,879 B to 65,904 B, with 12,243 B split off into sibling branch files loaded only when matching conditions were met. I ran regression benchmarks with\ncodex exec\nwith\ngpt-6.1-sol\n, running 5 iterations per set. Offloaded sections had to be verified in a realistic tool environment to ensure transcripts showed the agent actually reading target files according to the pointers: taking the\nexecuting-specs\nsplits of\nlanding.md\nand\nexploring.md\nas examples, both had an actual read rate of 5/5.\nusing-ryugi\nwas handled differently because it gets injected directly during\nSessionStart\n. On November 8, instead of splitting it into files, I restructured it entirely: replacing the aggressive \"load skills if there is even a 1% chance\" rule and the sprawling Red Flags table with a concise routing table indexed by task phase. Injected characters dropped from 4,692 to 2,139; when testing the \"make a todo list\" scenario on Sonnet, the agent opened an exploratory artboard first on 5 out of 5 runs—up from 0 out of 5 before the rewrite.\nIn practice, deciding what to offload came down to a straightforward test: if you can define in a single sentence when a section needs to be read, move it to a sibling file; if a rule applies to every single turn, keep it in the main prompt.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/tech/agent-skill-token-efficiency-ab-regression",
+      "content_chars": 7093,
+      "content_sha256": "0f5ff67bddbe39158a3a2c6f02ca8d8d015e4100d7651d2b47d6f849830ba590",
+      "content_fetched_at": "2026-11-30T02:39:42.778591+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-24T17:23:01+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/tech/agent-skill-token-efficiency-ab-regression"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "Agent Skill 瘦身：用真实 Session 做 A/B 回归",
+          "url": "https://innei.in/en/posts/tech/agent-skill-token-efficiency-ab-regression",
+          "content_sha256": "0f5ff67bddbe39158a3a2c6f02ca8d8d015e4100d7651d2b47d6f849830ba590"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:da0a39ae92f40268",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "AI 时代的审美赤字：当人人都能做出一个 App",
+      "target_url": "https://innei.in/en/posts/thinking/ai-aesthetic-deficit-anyone-can-build-an-app",
+      "text": "innei published: AI 时代的审美赤字：当人人都能做出一个 App",
+      "at": "2026-11-18T19:15:35+00:00",
+      "external_id": "a:da0a39ae92f40268",
+      "url": "https://innei.in/en/posts/thinking/ai-aesthetic-deficit-anyone-can-build-an-app",
+      "title": "AI 时代的审美赤字：当人人都能做出一个 App",
+      "content": "A little over half a year ago, I wrote an essay reflecting on this topic: \"\nThe Efficiency Paradox of the AI Era: When Greater Productivity Only Leaves Us Exhausted\n.\" Back then, I asked: in the age of AI, when productivity was supposed to be liberated, why is everyone feeling more exhausted than ever?\nOver the past half-year, this trend has become increasingly obvious.\nDeep, focused mental work has increasingly fractured into constant context switching across multiple projects.\nIt feels like we have all developed ADHD in this era, struggling to stay focused on any single thing for long.\nAnd the more capable models become, the worse it gets: we rarely work on just one thing anymore; instead, we juggle several concurrently.\nMost people are the same way, running multiple side projects at once. Building things has become almost trivial—you can easily crank out several in a single day.\nOn top of that, the breakneck pace of AI has made us deeply dependent on it. Now, even just kicking off a new project requires an assist from AI.\n\"Building It\" Doesn't Mean Skill\nModel progress over the past half-year has been blistering—GPT 5.4 is already an eight-month-old model.\nMeanwhile, Chinese models have been playing catch-up, and by now they are at least on par with GPT 5.4. Just a few months ago, people were still debating whether hitting 5.4 would be enough to be satisfied.\nWith models as capable as they are now, technical barriers have largely vanished, and what people jokingly call \"wishful programming\"—prompting an app into existence—has become all the rage. Even a complete novice can build an app that basically meets requirements, though it might not be very good to use.\nTo be fair, the rapid rise of AI has let more people experience the joy of building software and create tools that help their daily lives or work—and that is genuinely meaningful.\nBut churning out endless garbage apps purely for hype, trend-chasing, and plagiarism is both shameful and sad.\n\"Building It Well\" Doesn't Mean It's Valuable\nIn this environment, design and usability still matter immensely to me. An outsider might not grasp design philosophy or have much aesthetic sense. And among the flood of AI-generated apps everywhere, the vast majority are simply garbage.\nThis breakneck pace of iteration completely bypasses traditional development workflows. Design is no longer an upfront requirement in an AI workflow; it might even be outsourced entirely to whatever taste the model has. Does that mean design no longer matters?\nEven apps from top-tier Chinese tech giants can leave you deeply skeptical of their aesthetics once you try them. Take Tencent's Work Buddy: daily active users have already topped 10 million, yet when I opened it with a sense of reverence, taking in its UI, visual texture, and usability, all I could call it was garbage.\nGranted, perhaps that is because I consider myself a design engineer and have a heightened sensitivity to UI details.\nIn a climate like this, have people simply stopped caring about whether software is intuitive and beautiful?\nMost users do not care about this at all. Even if the UI is hideous, the UX is clumsy, and performance is completely ignored—so long as it barely works, many users have begun to compromise, or just stopped caring altogether in this AI wave. As long as it gets their work done and delivers what they want, that is all that matters.\nExamples like this are everywhere. With so many apps, you have no idea why the interface is so ugly or what the software is even supposed to help you do, yet it still manages to blow up with insane hype in this climate.\nWhen total novices who know nothing about software engineering, architecture, or design can use marketing tactics to churn out a completely pointless piece of garbage, I find that a tragedy of our era.\nMeanwhile, craftsmen who tirelessly polish a product, pouring in genuine ideas, design sensibility, and intuitive usability, get neither the recognition nor the respect they deserve—buried and forgotten simply because their growth tactics fell short. That, too, is a tragedy.\nIn an era like this, does it even make sense to build a product with care anymore?\nThe other end takes the exact same shape: in products, aesthetics are pushed behind whether something can be built at all; in models, the top-tier capabilities are consolidating into just a few companies. You have more and more to choose from, but fewer and fewer things that are actually good.\n\"The Best\" Doesn't Mean It's Yours\nOnce you have used frontier models, though, your appetite is endless. Looking back, even 5.4, as the cutting-edge model of its time, was more than capable of handling most of our daily work—and today, domestic Chinese models have long surpassed that benchmark.\nConstrained by compute and tightening US export controls, domestic models still face an uphill battle against America's frontier. The window to catch up is shrinking, and the frontier is moving at breakneck speed—releasing a new generation every month is considered slow, and competing labs sometimes drop two in a single month. Naturally, everyone still wants to use the most advanced models, but here in China, actually using them is only getting harder.\nAmong frontier model labs, OpenAI has been relatively consumer-friendly and less restrictive with regional geoblocking, but its flagship models are noticeably falling behind Anthropic's. That strikes me as a sad state of affairs. In the closed-source space, Anthropic essentially stands alone at the top right now; while Gemini and OpenAI keep trying to close the distance, the gap still feels immense.\nAnd Anthropic happens to be a deeply anti-human organization. It feels like they just want to play dictator in the AI era, wishing nobody else would make models unless it fits the utopian society they want to construct—which is why they don't want open-weight models to evolve.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/thinking/ai-aesthetic-deficit-anyone-can-build-an-app",
+      "content_chars": 5918,
+      "content_sha256": "4921575f1d93cefc9aa4a62fe7cc555c9baf6397ac02c7278b1d8d047d66f09c",
+      "content_fetched_at": "2026-11-30T02:39:44.277673+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-18T19:15:35+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/thinking/ai-aesthetic-deficit-anyone-can-build-an-app"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "AI 时代的审美赤字：当人人都能做出一个 App",
+          "url": "https://innei.in/en/posts/thinking/ai-aesthetic-deficit-anyone-can-build-an-app",
+          "content_sha256": "4921575f1d93cefc9aa4a62fe7cc555c9baf6397ac02c7278b1d8d047d66f09c"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:13bf1da4d5efb8a1",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "让 Agent 先问清楚、画出来、再证明：我的 Ryugi 工作流",
+      "target_url": "https://innei.in/en/posts/tech/ryugi-workflow",
+      "text": "innei published: 让 Agent 先问清楚、画出来、再证明：我的 Ryugi 工作流",
+      "at": "2026-11-15T09:40:15+00:00",
+      "external_id": "a:13bf1da4d5efb8a1",
+      "url": "https://innei.in/en/posts/tech/ryugi-workflow",
+      "title": "让 Agent 先问清楚、画出来、再证明：我的 Ryugi 工作流",
+      "content": "Ryugi (流儀)\n—Ryugi is a set of interactive artifacts I built for coding agents. Whenever the agent needs to ask me questions or have me pick an approach, it puts them on interactive pages where I can answer directly: design decisions are written up as a document where I choose options item by item and leave sentence-level comments; UI proposals are laid out on a canvas for me to click and choose; and when the work is done, an acceptance page places approved designs side by side with live screenshots so I can approve or reject them group by group. Every choice I make on these pages feeds right back into the agent session that started it.\nRepository\n· Innei\n1.1k\nartideck\nArtideck — Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports; you pick, comment, and pass right on the page.\nJavaScript\nThe project here was the whiteboard inside my blog editor, haklex. Its editing features had always leaned on Excalidraw, which pulled in a heavy bundle and clashed with the rest of the editor's visual style. I wanted to drop the dependency and roll our own whiteboard around Excalidraw's data format, without touching a single field in existing articles.\nFrom my opening sentence to `git push` took about half a day: two rounds of development, one release, and three downstream projects updated. I typed fewer than 20 messages in chat; wherever I had to make a call, it was turned into questions in a doc or mockups on a canvas. Here is how it went, step by step.\nAfter one prompt: a doc that asks questions\nMy opening prompt was just one sentence: \"Drop the excalidraw dependency and roll our own whiteboard based on its data structures.\"\nThe agent first inspected the code to confirm the scope of changes, then opened a design doc and put its questions directly into it, without following up in the chat box.\nThe questions were embedded right inside the document, each with a recommended option and the reasoning behind it; all I had to do was click my choice on the page. The first question was a fork in the road that determined how big v1 should be—everything that followed depended on it. For two of the questions I skipped the recommendation, and the next round simply picked up from what I chose.\nAfter each round, the conclusions were merged into a \"Decided\" section, noting whether I made the decision or the agent made it for me. I could tell at a glance which items needed another look.\nSection 4 of the design doc, \"Decided\": each conclusion is tagged with who decided it\nAfter two rounds, the document was fleshed out into a full design spec. Before handing it back to me, the agent had an uninvolved reviewer agent do a cold read; it resolved most of the feedback on its own, leaving just two questions for me to settle.\n自研白板编辑器：替换 @excalidraw/excalidraw · Ryugi\nView “自研白板编辑器：替换 @excalidraw/excalidraw” on Ryugi Cloud, a document artifact.\nRyugi\n\"Should we discuss the UI?\"\nOnce the document Q&A was done, I asked: \"Should we discuss the UI?\" The agent said yes—the design spec had marked the UI as \"left to the implementer,\" but these are things you see every time you open the editor.\nText doesn't do UI justice, so it switched to a visual canvas: each group presented several options side by side, the recommended one highlighted with a red border, and sticky notes explaining the reasoning right beside them.\nRound 1 decision fork on the UI canvas: three layout options side by side, with the recommended one outlined in red\nAcross two rounds and five groups, I went with the recommendations every time. With the options drawn out side by side, it was immediately clear which were good and which were bad. The selected mockups were linked into the design spec to guide both implementation and acceptance. Then I replied with \"approve.\"\n白板编辑器界面 · Ryugi\nView “白板编辑器界面” on Ryugi Cloud, an artboard artifact.\nRyugi\nOnce approved, I didn't look at code again\nOnce approved, the agent broke the design spec into 19 small tasks and tackled them one by one on a separate branch.\nEach task followed the same rhythm: write a failing test, watch it fail, write the implementation to make it pass, and commit. Whenever the agent made a call on its own—like minor details that diverged slightly from the spec—it logged it in a ledger. When the chat grew too long and was summarized, it kept working right from that ledger.\nFor over an hour, I didn't type a single word.\nReview, then the acceptance page\nOnce all 19 tasks were finished, the agent handed the branch over to an independent reviewer agent that had played no part in development. For every issue flagged, it reproduced it with a failing test before writing the fix.\nThen it spun up the editor in a real browser, took screenshots and screen recordings, and put together an acceptance page: my approved canvas designs on the left, and how it actually looked running on the right.\nAcceptance page: approved design, live screenshot, and screen recording side by side\nAll I had to do was review each group and approve or reject it. I left a comment on one mockup; it made the fix, took a new screenshot, and placed it right back in the same spot for me to review. Anything it couldn't verify was listed separately on the page, instead of being mixed in with \"Completed.\"\n白板编辑器界面 · Ryugi\nView “白板编辑器界面” on Ryugi Cloud, an artboard artifact.\nRyugi\nRound two: starting from a reference image\nNext, I wanted the whiteboard to look sharper. I pasted a reference image featuring clean headings, drop-shadowed sticky notes, and illustrative stickers, and asked whether stock Excalidraw could pull off that aesthetic.\nIt broke down the elements in the image one by one—what we could already draw, what capabilities were missing—and even guessed I might want an AI to do the drawing. I replied with one sentence: only build general-purpose drawing capabilities.\nNext was the same process: open a new design doc, then three rounds of Q&A. In round three, putting rich-text cards on the whiteboard was my own idea. After a cold read, the reviewer agent flagged two questions that needed my call; the agent added its recommendations, I replied with two numbers, approved, and let it implement and review.\nThe acceptance page for this round measured directly against my reference image: the reference on the left, the recreation inside our editor on the right.\nRound 2 acceptance: reference image side by side with the in-editor recreation\n白板绘制能力扩展：阴影、SVG 元素、富文本卡片 · Ryugi\nView “白板绘制能力扩展：阴影、SVG 元素、富文本卡片” on Ryugi Cloud, a document artifact.\nRyugi\nVerify · 白板绘制能力扩展 · Ryugi\nView “Verify · 白板绘制能力扩展” on Ryugi Cloud, an artboard artifact.\nRyugi\nRelease, then downstream projects\nWith both rounds approved, I asked: \"Can we release now, and then adapt the downstream projects?\" It cut a new release, then went through three projects using the editor one by one—bumping the dependency, running tests, and verifying in a browser that the whiteboard rendered properly.\nDownstream results were posted right on the acceptance page as well, with one screenshot for light mode and one for dark.\nThe same whiteboard in downstream projects: light and dark mode\nThroughout the entire process, logging in to authenticate the npm release was the only thing that needed my manual login—that was the one step the agent couldn't do for me.\nWhat I actually said in the chat\nLooking back, nearly everything I typed in chat over that half-day is captured right here:\nTime\nWhat I said\nWhat happened next\n12:26\nDrop the excalidraw dependency and roll our own whiteboard based on its data structures\nRead code, opened design doc\n13:04\nShould we discuss the UI?\nOpened canvas for UI discussion\n13:18\napprove\nSliced tasks, started implementation\n16:35\nThis looks about ready. Now let's work on extra features.\nCompared against reference image, kicked off Round 2\n16:38\nLet's only build general-purpose drawing capabilities\nNarrowed scope, opened new doc\n17:04\napprove\nImplemented Round 2\n17:56\nCan we release now, and then adapt the downstream projects?\nPublished release, adapted downstream projects\n20:06\npush\nPushed to remote\nEvery other decision was made by clicking options in docs, picking mockups on a canvas, or signing off on the acceptance page. I didn't have to scroll through chat history to find what the agent said; every decision stayed on the page, and all the implementation and acceptance were checked against those same pages.\nBoundaries\nThis workflow doesn't make judgment calls for me. If I skip an open-ended question, it fills in its best guess and flags it, leaving me to decide whether to review it. The acceptance page lists what it couldn't verify, and deciding whether to test further is up to me. What it does is put decisions right in front of me, so I can see at a glance what is settled and what isn't.\nRyugi is open source (\ngithub.com/Innei/ryugi\n). In your terminal, run\nnpx ryugi-artifacts install\n, and select the agent you use to install it. The two design docs, canvas, and acceptance pages mentioned here are all public, so you can see them in their original form.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/tech/ryugi-workflow",
+      "content_chars": 9110,
+      "content_sha256": "c955562003b974bfa0c74577c5f4505a46b3f1a91c4c752b6df66287f580691c",
+      "content_fetched_at": "2026-11-30T02:39:46.009613+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-15T09:40:15+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/tech/ryugi-workflow"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "让 Agent 先问清楚、画出来、再证明：我的 Ryugi 工作流",
+          "url": "https://innei.in/en/posts/tech/ryugi-workflow",
+          "content_sha256": "c955562003b974bfa0c74577c5f4505a46b3f1a91c4c752b6df66287f580691c"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:c88c6b17f9a6ce94",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "Migrating from React Native to UIKit in 87 Hours: Hollow Out the Data Layer, Then Invert the Host",
+      "target_url": "https://innei.in/en/posts/tech/react-native-to-uikit-migration",
+      "text": "innei published: Migrating from React Native to UIKit in 87 Hours: Hollow Out the Data Layer, Then Invert the Host",
+      "at": "2026-11-08T09:29:52+00:00",
+      "external_id": "a:c88c6b17f9a6ce94",
+      "url": "https://innei.in/en/posts/tech/react-native-to-uikit-migration",
+      "title": "Migrating from React Native to UIKit in 87 Hours: Hollow Out the Data Layer, Then Invert the Host",
+      "content": "Lody iOS started out on Expo + React Native. By October, the chat timeline, composer, Live Activity, and Share Extension had all been rewritten in UIKit—roughly 61,000 lines of Swift alongside 37,000 lines of TypeScript. What remained of React Native was mostly routing and screen-level glue: navigation was split half in Expo Router and half in native code, and every build still ran through\nexpo prebuild\n, Metro, and CocoaPods.\nRepository\n· LodyAI\n535\nlody-ios\nIndependent iOS client for Lody — native chat, sessions, and coding-agent collaboration on iPhone\nSwift\nOn the night of October 24, I decided to remove React Native entirely and replace the remaining screens with UIKit one by one. On the morning of October 28,\n#96\nmerged into\nmain\n, deleting the RN runtime after roughly three and a half days (87 hours) across 482 files (+25,700 / −37,500 lines). I then spent the next three days reorganizing the directory structure around explicit dependency layers.\nWhiteboard\nFinishing the cutover in 87 hours was only possible because the real strangler-fig work had started six weeks earlier. Between early September and mid-October, diff rendering, the chat timeline, and the rich-text composer were extracted into standalone packages, followed by\ncloud-runtime\non October 11. By the time the migration started on October 24, the app was already layered like this:\nWhiteboard\nIn other words, React Native had already been hollowed out into a thin outer shell: the heavy UI primitives were standalone packages, and the data runtime had lived inside a Swift-owned offscreen\nWKWebView\nfrom day one. The migration came down to three questions:\nWhere should the cross-platform boundary live once coding agents make native UI cheap? How do you invert the host of a 100k-line app without freezing trunk? And when offline verification holds pixel diffs to 0.00026, which four regressions still slip through the cracks?\n1. The Shifting Premise: Moving the Shared Boundary from UI to Data\nWe originally chose React Native with a future Android client in mind. The bet was to keep both the data layer and the UI abstraction in RN: React components would describe screen layouts, while iOS and Android would merely supply the underlying native views. When it came time to build Android, we would only need view implementations—neither the data layer nor screen structures would have to be rewritten.\nWhiteboard\nThe left side shows that original bet; the right side shows where we landed. The shared cross-platform boundary moved down from UI to a headless data layer:\ncloud-runtime\nruns inside an offscreen WebView, iOS and a future Android client implement the same versioned contract, and each platform writes its UI natively.\nTwo shifts broke the original equilibrium. First,\ncoding agents collapsed the marginal cost of native UI\n. Writing a separate UI per platform used to be the exact expense RN was meant to save. In this migration, the remaining screens were rewritten in batches alongside coding agents in three and a half days. Once the one-time cost of writing native screens drops that low, paying an ongoing abstraction tax to avoid it no longer pencils out.\nSecond,\nthe three-layer translation tax in navigation\n. Navigation bars, toolbars, and sheets ultimately end up as UIKit, but in RN they had to pass through three layers of translation to get there:\nWhiteboard\nOn the left, every layer maintains its own state and assumptions. As soon as iOS 26 glass styling, iPad split views, and iPhone Duo foldable layouts entered the picture, bugs clustered in the seams between layers (the gray annotations show a few issues hit while adapting for Duo). Our patch against\nreact-native-screens\nstarted on September 10 and was revised 11 times before deletion. On the right, there is no middleman—each view controller owns its navigation items directly.\nEach individual glitch was patchable, but every fix added another layer of state translation between RN and UIKit. On October 17, I got wide-screen layouts working for iPad and iPhone Duo in RN, and the result still felt rough. A week later, I decided to stop patching and go all-in on native.\n2. The Strangler-Fig Inversion: Hollow Out First, Flip the Host Second\nTo swap out the host without halting feature work on\nmain\n, we couldn't start by rewriting screens. We had to unwind a reverse dependency chain: six weeks of preparatory extraction to hollow out the shell, followed by three sequential locks once the cutover began.\nSix Weeks of Prep: Stripping Out Heavy Views and Data Until Only Routing and Context Remained\nThe timeline below lays out the extractions between September 6 and October 24 across two tracks—the data layer and UI primitives:\nThe three heaviest UI subsystems went first: diff rendering (\ndom-webview\n), the chat timeline (ChatKit), and the rich-text composer (\nlexical-swift\n). They were already written in Swift or self-contained DOM bundles that RN screens simply mounted. When we later replaced screens one by one, the new UIKit view controllers imported those packages directly without having to untangle view logic mid-flight.\nRepository\n· LodyAI\n3\nChatKit\nUIKit chat primitives: streaming text reveal, attachment strip, glass surface. iOS 26, Swift 6.\nSwift\nThe data layer was never inside RN to begin with. Swift owned an offscreen\nWKWebView\nwhere sync, local replicas, and retries ran; RN only ever received read-only projections for display. On October 11, that runtime and its protocol types were extracted into\n@lody/cloud-runtime\n.\nEarlier, on September 8, the cloud code had already been split by domain into\nauth\n,\ncatalog\n, and\nsend\n—the exact three boundaries that would become Swift's\nAuthSession\n,\nCatalogSession\n, and\nOutbox\non October 25. By the night of October 24, all RN held besides routing was the state inside five root Context providers.\nLock 1: Establish a Versioned Contract and Sink State into Swift\nWhy didn't day one touch a single screen? Because replacing screens incrementally required UIKit to own navigation first, turning each remaining RN screen into an independently hosted root view. Once screens become separate root views, React Context on a single root component can no longer span across them—so global state had to leave RN first. And for Swift services and native screens to talk to the offscreen runtime without going through RN, Swift and the runtime needed a formal contract.\nPreviously, Swift invoked the runtime by concatenating raw JS strings, which was tolerable when the RN host was the only caller. Now native screens needed to call the runtime directly—and a future Android host would need the exact same surface—so the very first commit on October 24 replaced string interpolation with a schema-driven contract:\nThe Zod schema in\ncloud-runtime\nbecame the single source of truth. Types for every platform are generated from it, and the host and runtime only exchange envelopes carrying a schema version (\nv\n) and instance generation (\ngen\n). Version mismatches fail the handshake immediately, and messages from stale WebView generations are dropped on sight. Swapping the host—or adding a new platform—never touches the runtime.\nOver the next 23 hours, the five React Contexts on the RN root were consolidated into four single-owner Swift services. The left side shows the old RN root provider tree; the right side shows how both RN and UIKit screens read state afterward:\nEach slice of state has a single owner in Swift. Remaining RN screens and new UIKit screens read the same synchronous JSON snapshot and subscribe to the same change event. Splitting screens into separate root views no longer affected shared state—and as a security bonus, long-lived Better Auth credentials now stayed strictly in Swift and Keychain without ever entering the JS context. By the evening of October 25, once\nOutbox\nlanded in Swift and\nCatalogProvider\nwas deleted, the root Context tree was empty.\nLock 2: Invert the Host so UIKit Wraps RN Screens\nWith state out of the way, Expo Router still owned navigation. As long as RN owned navigation, native views could only live as child components inside RN screens—we could never replace a whole screen. The pivotal move was inverting the host relationship: UIKit took over the window and navigation chrome, demoting the remaining RN screens into leaf views hosted inside UIKit containers. The diagram below shows the three stages of the host; this step moved us from left to center:\nWhiteboard\nIn that middle transitional state, each unmigrated RN screen became an isolated surface backed by a single shared\nRCTHost\n. The outer UIKit container didn't care whether a destination was rendered by an RN surface or a native view controller, unlocking true screen-by-screen replacement without blast radius across pages. (Earlier on iPad, I had tried reparenting a mounted RN view into a different superview, which silently broke touch press handling; giving each screen its own surface avoided that trap entirely.)\nThe new UIKit shell went in behind a launch flag first. Compact iPhone navigation and regular-width iPad split navigation were wired up in turn; once both ran cleanly, Expo Router was deleted in the early hours of October 26—six hours from feature flag to router removal.\nLock 3: Cut the Umbilical Cord—Remove the RN Runtime and Build Chain\nOnce all remaining RN leaf screens were replaced with UIKit (covered in the next section), the app still booted through Expo's\nAppDelegate\nand every build still ran through\nexpo prebuild\nand Metro.\n#96\nsevered that final layer—moving from the center of the host diagram to the far right: a native\nAppDelegate\n/\nSceneDelegate\nboots\nLodyApplication\ndirectly, giving lifecycle, deep links, push notifications, and the share inbox native owners. The build pipeline flipped with it:\nThe\nios/\ndirectory is no longer wiped and regenerated by\nprebuild\n; the Xcode project is generated deterministically from a committed\nproject.yml\nvia XcodeGen. React, Expo, Hermes, and the stack of\nreact-native-screens\npatches were deleted together. Only the headless WebView runtime bundle continues to be built with\npnpm\n—the one layer that never changed from start to finish.\nPull Request\n· innei-dev/lody-ios\n#\n96\nrefactor(ios): complete the native app migration and remove React Native\nmerged\n+\n25764\n−\n37457\nLeeeon233\n5 weeks ago\n3. Deterministic Verification and Its Cracks: 0.00026 Pixel Diffs vs. 4 Escaped Regressions\nBetween October 26 and October 28, rewriting every remaining screen in UIKit within 48 hours—without breaking\nmain\n—would have been impossible with manual QA. What made the blitz safe was an offline verification harness; what makes it interesting in hindsight are the four bugs that still escaped it.\nLeaf-to-Trunk Replacement: Isolating Every Screen Behind a Single Service Seam\nOnce the UIKit shell was in charge, every native screen was built around the exact same decoupled structure:\nA view controller's only I/O is a\nservice\nclosure. Production routes inject the\nlive\nimplementation (wired to\nDataRuntime\n,\nCatalog\n, and\nOutbox\n); Debug scenes inject a\nscripted\nimplementation returning fixed fixtures. Both paths run the exact same view controller. Before flipping any screen, we registered an offline Debug scene and a\nverify:ui\nbehavioral test that deep-linked straight into it—no login, no cloud, and no local agent daemon required—running the identical assertion suite before and after the swap.\nWith offline assertions in place, replacement proceeded mechanically from leaves to trunk. On October 26, all Settings sub-screens, Home, and Project screens moved first; that night, the complex Session screen was built in UIKit behind a Debug fixture. On October 27, the remaining screens were conquered in a stack of eight PRs (\n#87\n–\n#94\n): message editing, message details, tool details, permissions, PR view, and file browser, followed by flipping the production Session entry point to native and finishing Home and iPad navigation. On the morning of October 28,\n#86\nand the entire PR stack merged together.\nPull Request\n· innei-dev/lody-ios\n#\n86\nrefactor: UIKit shell and native pages (RN removal phases 2–3)\nmerged\n+\n26846\n−\n18771\nInnei\n5 weeks ago\nWhen\n#96\ndeleted the RN runtime hours later, the offline UI suite ran directly against the pure native build. Across 20 screenshots of the new-session form compared pixel-by-pixel against the previous build, the maximum diff was\n0.00026\n.\nWhere the Harness Cracked: How 4 Regressions Escaped a 0.00026 Pixel Gate\nEven with screenshot diffs pinned to the fourth decimal place and core flows working cleanly, four regressions still surfaced after cutover. Looking at them side by side is revealing—every single one lived on the seam between offline scripted scenes and the real runtime environment:\nWhiteboard\nThe test entry point had no test of its own\n: The Debug screen dispatches every offline scene, yet had no test case covering itself. After converting to UIKit, it regressed into an ungrouped flat list missing its navigation bar.\nBuild configuration skew (Debug vs. Release)\n: Debug scenes were only registered under\nDebug\nand\nUI Verify\nbuild configurations, and automated checks never ran against\nRelease\n. Long-pressing the Settings button in TestFlight builds triggered an unregistered route and crashed immediately.\nOffline stubs bypassed the OS modal hierarchy\n: During Device Flow sign-in,\nSFSafariViewController\npresents over the welcome screen; after authorization completed, dismissing closed only Safari while leaving the welcome screen stuck underneath. Because the \"open browser\" step in the offline fixture was a no-op stub, the real system modal stack was never exercised.\nStatic fixtures skipped async teardown races in the live runtime\n: Opening a session from a push notification caused the previous screen's delayed\ndeinit\nto close the session the new screen had just opened. Offline scenes fed synchronous scripted data without a live\nDataRuntime\n, so that cross-controller lifecycle race never fired under test.\n4. Post-Merge Convergence: Freeze Paths During Cutover, Layer by Dependency After\nThroughout the 87-hour sprint, I followed one strict rule:\nnever move files while changing behavior\n. Keeping file paths frozen meant every commit was a pure implementation swap—easy to review and trivial to\ngit bisect\nif something broke. The trade-off was that when\n#96\nlanded, all 557 Swift files were still sitting inside the legacy Expo module directory, mixing view controllers, data sessions, and platform glue. Only after behavior was locked down did I put on the refactoring hat for three days of structural layering, again doing one thing per step:\nStep 1: Move files without splitting code.\nWith RN gone,\napps/mobile\nand the Expo module path were vestigial. All Swift sources were moved wholesale into a single Swift package,\nLodyKit\n, while dependencies switched from CocoaPods to SPM.\nStep 2: Split along the\nimport UIKit\nboundary.\nAuth, catalog, outbox, the data runtime host, session models, and copy were extracted into\nLodyData\n—a module that never imports UIKit and compiles and tests in isolation. Whenever the data layer needs a platform side effect (opening URLs, requesting background execution time, showing a toast, presenting an auth browser, or writing a Share Extension snapshot), it calls the\nLodyHost\nprotocol, which the top-level App target implements and injects.\nStep 3: Flatten the project hierarchy.\nThe repository root became the Xcode project root, eliminating the\napps/\nwrapper. Finally, the remaining UI code in\nLodyKit\nwas folded back into the App target—the App was its only consumer, while views shared with the Share Extension moved into\nShared/UIKit\nas direct source references. Keeping a separate UI package only added ceremony around access control, so the App target is now organized directly into\nApplication\n,\nNavigation\n,\nViewControllers\n,\nViews\n,\nServices\n, and\nPlatform\n.\nThe resulting dependency graph flows strictly in one direction—the lower a layer sits, the less it knows about UI:\nWhiteboard\nThe repository root is the Xcode project root, generated from the committed\nproject.yml\n; the generated\nLody.xcodeproj\nis never edited by hand.\nTakeaways for Anyone Planning a Similar Migration\nLooking back, the critical factor wasn't how fast UIKit views could be written—it was respecting a strict sequence of dependency locks where each step unlocked the physical precondition for the next:\nStart by deciding\nwhich layer actually deserves to be shared\n. React Native's cross-platform leverage lives in UI; once coding agents make platform-native UI cheap to write, it pays to push the shared boundary down into a headless data runtime behind a versioned contract. Extract heavy UI primitives first, sink shared state out of RN, and then invert the navigation host—once a native shell can host legacy RN screens as isolated leaves, every remaining screen can be replaced and verified independently. And when designing your verification harness, remember to test the test entry point itself,\nRelease\nbuild flags, real OS modal stacks, and async teardown across live runtime sessions.\nI'm not a veteran iOS engineer, and this layering reflects how I reasoned through the problem rather than established orthodoxy. I'm still weighing trade-offs—like whether running a JS data runtime inside an offscreen WebView is worth it long-term, whether protocol injection via\nLodyHost\nis the cleanest way to handle platform side effects, or whether keeping App UI code in folders rather than SPM packages will hold up as the codebase grows. If you've been through a similar migration or would structure this differently, I'd love to hear your thoughts in the comments.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/tech/react-native-to-uikit-migration",
+      "content_chars": 17722,
+      "content_sha256": "a1146d2bfdd6758fae32d00eb0975c68d3b9dfba88b3f0f94c0bf56b4099706c",
+      "content_fetched_at": "2026-11-30T02:39:47.701929+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-08T09:29:52+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/tech/react-native-to-uikit-migration"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "Migrating from React Native to UIKit in 87 Hours: Hollow Out the Data Layer, Then Invert the Host",
+          "url": "https://innei.in/en/posts/tech/react-native-to-uikit-migration",
+          "content_sha256": "a1146d2bfdd6758fae32d00eb0975c68d3b9dfba88b3f0f94c0bf56b4099706c"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:0ed9df84a952389a",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "十个月，给 LobeHub 换掉 Ant Design：向 Base UI 与 StyleX 的渐进式迁移",
+      "target_url": "https://innei.in/en/posts/tech/lobehub-antd-to-base-ui-stylex-migration",
+      "text": "innei published: 十个月，给 LobeHub 换掉 Ant Design：向 Base UI 与 StyleX 的渐进式迁移",
+      "at": "2026-11-04T11:08:49+00:00",
+      "external_id": "a:0ed9df84a952389a",
+      "url": "https://innei.in/en/posts/tech/lobehub-antd-to-base-ui-stylex-migration",
+      "title": "十个月，给 LobeHub 换掉 Ant Design：向 Base UI 与 StyleX 的渐进式迁移",
+      "content": "The starting point: a performance tuning pass\nDuring my first month at LobeHub, I ran a performance optimization pass, documented with benchmarks in\n\"Performance and DX Optimizations at LobeHub\"\n. The heaviest bottlenecks in that pass were all style-related: CSS-in-JS Flexbox components like react-layout-kit numbered in the hundreds on a single page, each generating CSS; the\nuseStyle\nrunning across almost every component recalculated styles on every re-render; and a single antd Tooltip took 0.5ms on its own. The first two could be fixed by switching styling solutions, but Tooltip required a full rewrite. I rebuilt both it and Popover with Base UI—the first time Base UI was used in lobe-ui.\nWith those fixes in place, the remaining overhead came from antd components themselves. Since antd's UI was also notoriously hard to customize deeply, replacing it was the obvious next move. I had wanted to do this for a while, but never started because manually rewriting a codebase of this size was unrealistic, and AI wasn't capable enough yet.\nWhen we actually started, this was what we were facing:\n@lobehub/ui\nhad almost a hundred component modules, with behavior tightly coupled to antd and all component styles written in Emotion-based\nantd-style\n, which generated CSS at runtime and injected it into the document on every page load. Downstream, five ecosystem libraries—icons, editor, charts, tts, and fluent-emoji—declared it as a peer dependency, and at the top layer, hundreds of business files in lobe-chat directly imported from\nimport ... from 'antd'\n. Meanwhile, product features shipped weekly, so maintaining a long-running rewrite branch wasn't an option. The entire migration had to happen without interrupting delivery, split into two parallel tracks: first swap out the underlying component foundation from antd to Base UI, then switch styling from runtime Emotion to compile-time StyleX.\nLetting old and new components coexist in the same package\nlobe-ui#448\nrewrote Tooltip. Beyond performance gains, it also resolved seven Linear issues: positioning drift, tooltips failing to dismiss, and elements snapping back to (0, 0) when their host unmounted. Base UI is headless, providing only behavior and accessibility while leaving DOM structure and styling to us, so we could customize everything freely without fighting antd's limitations.\nThe next question was how to make the transition. With weekly product releases and several downstream libraries tracking our changes, ripping out antd all at once wasn't practical. Instead, I opted for coexistence: build new components with Base UI, package them alongside the antd versions, and migrate product call sites one component at a time. Throughout January 2026, we gradually added\nlobe-ui#444\n's Base UI Menu–based DropdownMenu and ContextMenu, alongside LobeSwitch and LobeSelect. To avoid name clashes with their antd counterparts, they initially carried a Lobe prefix or a V2 suffix.\nOn March 2,\nlobe-ui#467\nreleased v5, formalizing this coexistence in the package structure: adding a\n@lobehub/ui/base-ui\nsubpath where LobeSelect and LobeSwitch were moved (dropping their prefixes), while DropdownMenu, Toast, ContextMenu, and ScrollArea were exported from there as well. The package itself also became ESM-only. Subsequent components followed the exact same pattern: the implementation lived under\nsrc/base-ui/\n, while the root entry only re-exported it. For instance, when\nlobe-ui#486\nmigrated Popover,\n@lobehub/ui\nand\n@lobehub/ui/base-ui\nwere both valid, requiring zero changes in product code. From here on, migrating a component took just two steps: write the new implementation under base-ui, then switch the call sites in product code.\nComponents had to be drop-in replacements, locked down with linting once migrated\nBetween March and September, components were ported into base-ui roughly in this order: overlays, basic controls, forms, display, and layout.\nOverlays first\nThis came down to two reasons. To begin with, overlays naturally belong together: Dropdown, Popover, Tooltip, Modal, and Drawer all share floating positioning and stacking management, making them ideal to tackle together. Later,\nlobe-ui#518\nunified their z-index management under a single layer manager. The second reason was how Modal was structured. Antd's Modal is primarily declarative, requiring components to be mounted on the React tree in advance:\nopen\nis\nfalse\n, its children still render, re-rendering whenever ancestor state updates. With multiple Modals on a page, that overhead adds up on every single render. An imperative Modal creates an instance only when invoked and destroys it when closed, shifting the cost to the user action that opens it. I previously wrote about this in\n\"Why I Recommend Imperative Modals,\"\nand base-ui's Modal has supported both imperative and declarative patterns since its\nfirst release\n.\nIn the top example, every closed Modal participates in every render; in the bottom example, only the active Modal exists in the tree.\nMigration windows by component category\nAfter overlays came basic controls, forms, and display components. They all followed the exact same workflow: merge the new component into base-ui, switch product call sites over, and finally ban the legacy import via ESLint. Each bar below runs from when the new component merged to when the legacy import was banned:\nA stark dividing line is visible around August. Before August, taking a component category from initial merge to banning legacy imports took weeks or months: Modal and Select took nearly four months, and form controls took 36 days. After August, Drawer took 5 days, Alert 6 days, Skeleton 3 days, DraggablePanel and Tree 2 days each, while ActionIcon, Avatar, Tag, and Text took just 1 day combined. The migration process hadn't changed—what changed was the models. Anthropic released Claude Fable 5 on June 9 and Claude Opus 5 on July 24. To me, Opus 5 felt exceptionally strong at front-end tasks, and at half the price of Fable 5, it cost about the same as Opus 4.8. By August, commits in lobe-chat switched from Opus 4.8 to Opus 5, and Fable 5 usage was rising too. The bars for Tabs and Segmented are also very short, but only because the initial preset banned five components all at once on June 26—not because they migrated faster.\nComponents like DropdownMenu, Tooltip, and Popover were replaced in place at the root entry point without legacy versions to ban, so they aren't shown in the chart. Commits for each component:\nModal\n,\nMenu\n,\nTooltip\n,\nButton\n,\nForm controls\n,\nDrawer\n,\nAlert\n,\nActionIcon and three others\n,\nSkeleton\n,\nDraggablePanel\n, and\nTree\n.\nEach new component had to be a drop-in replacement, matching the old version in both API and visuals so switching only meant changing import paths. In lobe-ui#621, Tag's color resolution was ported straight from the old implementation: 13 preset colors, 5 system colors, and and all four variants (solid, filled, outlined, borderless) across three sizes had to match. Avatar replaced antd Avatar with native\nimg\n, keeping the fallback on load failure and the +N counter for AvatarGroup. After Drawer merged, a separate\ncommit\nfollowed to align its surface, edges, and drop shadows with antd Drawer.\nThe ban rules lived in lobe-ui's built-in ESLint preset, inherited directly by product projects. The\ninitial preset\non June 26 deprecated and banned imports of five antd-based wrappers: Button, Modal, Segmented, Select, and Tabs. When that first version went live, product code still had numerous legacy calls, which were temporarily grandfathered via an allowlist (detailed in the next section). From that point on, rules for each component category were added to the preset only after downstream projects had cleared all legacy imports. The PR description in\nlobe-ui#610\nwas blunt: downstream migrations had removed legacy imports for these components, and this PR turned the migration boundary into an enforceable lint rule. That way, new code couldn't introduce old patterns, and legacy usage could only ever go down.\nOn the product side: freeze new usage, then clear legacy code category by category\nEach time lobe-ui finished migrating a component category, lobe-chat had to update corresponding call sites. The chart below shows the number of files directly importing antd in lobe-chat, sampled biweekly:\nUntil mid-June, this line kept rising—climbing from 338 in mid-February to 485 on June 15. While legacy calls were being replaced, new features continued using antd. By then, the team had already delegated most product coding to AI, and component precedence had long been codified into\nAGENTS.md\nand react skills:\n@lobehub/ui/base-ui\nAny component available in it had to be imported from it, with same-named components at the root entry point off-limits, leaving antd strictly as a fallback when neither had it. Agents routinely ignored this. Because training data and hundreds of existing files demonstrated antd patterns, PRs for new features kept using legacy components even after lobe-ui published replacements. To an agent, docs are merely suggestions. The only way to stop them was to make violations break the build: ESLint fails directly, and lint-staged runs the same checks in pre-commit hooks to block the commit.\nThat was precisely what\nlobehub#16334\ndid on June 26: it adopted lobe-ui's ESLint preset, banning the five legacy wrappers (Button, Modal, Segmented, Select, Tabs) as well as antd-style's\ncreateStyles\n; existing call sites (354 in total) were added to\neslint-suppressions.json\nfor temporary exemption, while any new violations failed immediately. Afterward, whenever a batch was migrated, we ran\neslint --prune-suppressions\n, ensuring the allowlist only ever shrank.\nLegacy code was cleared category by category: each PR targeted only one component category, but covered the entire repository. The count dropped slowly over the summer, followed by a steep drop in early October.\nlobehub#20247\ntouched 285 files in one go, swapping out all remaining instances of Table, DatePicker, Menu, List, Input variants, and more, eliminating 163 files with direct antd imports. The PR included before-and-after screenshots compared against canary for verification, and five component library issues caught along the way were patched in\nlobe-ui#675\n. Next,\nlobehub#20317\nmigrated forms, removing another 63 files;\nlobehub#20408\nupdated menu item types to lobe-ui's, shedding 21 files; finally,\nlobehub#20503\ncleaned up the remainder. The two files still remaining on November 1 in the chart are test fixtures for alint.\nBehavioral discrepancies are harder to catch than visual differences\nVisual differences are easy to spot by comparing screenshots side by side, but behavioral discrepancies usually don't surface until a user saves data. After lobehub#20317 migrated forms to base-ui, the values returned on submit differed between the two:\nantd Form\nbase-ui Form\nReturned on submit\nValues of currently mounted\nForm.Item\nfields only\nEntire form store\nConditionally hidden fields\nDiscarded\nSubmitted together\ninitialValues\nextra keys\nDiscarded\nSubmitted together\nFields that used to be quietly dropped were now persisted together. Switching a plugin's authentication from bearer to none left the old token behind. Similarly, switching transport from HTTP to stdio kept the old URL, causing later re-installations to fetch manifests from that stale address and overwrite existing settings.\nlobehub#20644\nadded a\npruneHiddenFields\nstep before saving to prune fields that don't belong to the active type.\nThe compatibility layer itself can introduce bugs. The\nImperativeModal\nwrapper, created for a smooth migration, unmounted its content in the very same commit that\nopen\nbecame\nfalse\n, while base-ui's panel still had a 120ms exit animation—so closing the Skill Store details modal caused the content to collapse prematurely. Instead of patching the wrapper,\nlobehub#17941\nreplaced all 11 call sites with imperative\ncreateModal\nContent lives inside a ModalHost and is only unmounted after the exit animation finishes.\nBumping the ecosystem libraries along with lobe-ui's majors\nAs we wrapped up the app-level cleanup, the intermediate ecosystem tier had to come along. Beyond lobe-ui, lobe-chat depends on icons, editor, charts, tts, and fluent-emoji—most of which declare lobe-ui as a peer dependency:\nWhenever lobe-ui bumped a major version, the ecosystem layer broke: downstream packages lost exports they still needed, or peer versions fell out of sync. As a result, we always released them all together:\nlobe-ui\nRelease date\nicons\neditor\ncharts\nfluent-emoji\nv3 (upgraded to antd v6)\n2025-12-20\nv3\nv2\nv3\nv4 (static styles)\n2025-12-24\nv4\nv3\nv4\nv5 (base-ui subpackage)\n2026-03-02\nv5\nv4\nv5\nunchanged\nv6 (dropped antd)\n2026-10-15\nv6\nv5\nv6\nv5\nv6 was by far the biggest set of changes, split into a stacked sequence of PRs:\nlobe-ui#699\nremoved the antd components and\nThemeProvider\n;\nlobe-ui#700\ndropped the antd, antd-style, and rc-* dependencies; and\nlobe-ui#702\nmerged\nsrc/base-ui\ncompletely empty.\n@lobehub/ui/base-ui\nback into the root directory, getting rid of the base-ui subpath. With the coexistence phase over, we tore down that v5 scaffolding and exported the new components straight from the root entry. In early October, the downstream libraries first ported their own component usage over to base-ui (\nlobe-editor#222\nand\nlobe-charts#32\n), before each bumped to lobe-ui 6 and stripped out antd.\nThis cascade of changes couldn't be released and verified piecemeal. Instead, we tested across repos using pkg.pr.new preview packages: PRs for lobe-ui and the five downstream libraries each published preview packages, and\nlobehub#20503\npointed all dependencies to those preview URLs. We compared lobe-chat against production page by page to ensure zero visual regressions before officially publishing in dependency order and and then switched back to real version numbers. PR #20503 alone updated imports across 2,728 files, purged antd from 24 workspace packages, and finally left\npnpm ls -r antd\nwith nothing to show.\nMoving styles from runtime generation to build-time compilation\nDropping antd took care of components, but styles were still being generated at runtime. lobe-ui wrote its component styles in antd-style, built on Emotion: on page load, JavaScript generated CSS on the fly and inserted it into the page. The initial optimization pass replaced dynamic hooks with\ncreateStaticStyles\n, ensuring components no longer recomputed styles on every re-render. Yet the insertion step remained. In September,\nlobehub#19066\npre-computed purely static calls at build time, slashing the time spent on styles during cold home page loads from ~56ms to ~28ms. The remaining ~14ms came from\ninsertRule\nitself—an unavoidable cost as long as emotion was in the loop.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/posts/tech/lobehub-antd-to-base-ui-stylex-migration",
+      "content_chars": 14848,
+      "content_sha256": "de453305925a0dc0ad398f987b412a8462899b224cfd60024948813e2f3140a1",
+      "content_fetched_at": "2026-11-30T02:39:49.394904+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-11-04T11:08:49+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/posts/tech/lobehub-antd-to-base-ui-stylex-migration"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "十个月，给 LobeHub 换掉 Ant Design：向 Base UI 与 StyleX 的渐进式迁移",
+          "url": "https://innei.in/en/posts/tech/lobehub-antd-to-base-ui-stylex-migration",
+          "content_sha256": "de453305925a0dc0ad398f987b412a8462899b224cfd60024948813e2f3140a1"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    },
+    {
+      "id": "a:8920ef59b3b9441c",
+      "who": "innei",
+      "who_url": "https://innei.in/posts",
+      "action": "publish",
+      "target": "十月未央",
+      "target_url": "https://innei.in/en/notes/2026/10/24/2026-10-recap",
+      "text": "innei published: 十月未央",
+      "at": "2026-10-24T18:16:19+00:00",
+      "external_id": "a:8920ef59b3b9441c",
+      "url": "https://innei.in/en/notes/2026/10/24/2026-10-recap",
+      "title": "十月未央",
+      "content": "October Lingers\nAutumn\nMixed feelings\nReads\n1,496\nLikes\n2\ntranslated from Simplified Chinese\n↗\nAI\nDictation, Assisted, and Title\nLanguage\nEnglish\nSynopsis\nopen yohaku ↗\nIt's already been over two weeks since my last recap, so it's time to catch up on what's been happening lately.\nNyatabi Hits the App Store\nLast time, I mentioned running into so many headaches after a trip that I decided to build an app. At the end of my last post, I wrote, \"Musubicho is still in development and not finished yet.\" Less than two weeks later, I renamed it Nyatabi (喵旅) and officially launched it on the App Store. That said, I haven't even been the first one to really test it out in the wild. I'm such a homebody that even though a trip sparked the project, I haven't had the chance to use all its features myself yet. I just love building products—created purely out of passion.\nIt's live on the App Store now, and I put together a decent landing page for it. Feel free to check it out! (Though it's iOS-only for now.)\nNyatabi — your AI travel companion for iPhone\nPlan with Musubi, explore together, split spending fairly and turn your route into memories. Your whole journey, in one local-first iPhone app.\nNyatabi\nBeyond helping you map out trips, it lets an agent handle expense tracking and bill splitting on the go (either by snapping receipts or just telling it what you spent). In group chats, the agent can scout nearby restaurants or pull up your friends' locations. And once the trip wraps up, you can replay your route, generate an auto-edited highlight video, or export a detailed travel footprint report.\nBefore the official release, I shot a 4-part short video series walking through the entire flow: pre-trip planning → snapping receipts to split expenses on the go → settling balances with minimum transfers → everyday roommate bookkeeping. On October 16, I posted a full 2-minute demo.\nAlong the way, I also open-sourced the rounded-line icon set used in Nyatabi at\nicons.nyatabi.app\n.\nEngineering shortcuts vs. engineering rigor: refusing to be a human test runner, I wired up XCUITest across two physical iPhones so agents could handle the entire closed loop of \"implement → verify → fail → fix\" on their own (check out my technical post, \"\nMy AI-Native iOS Development & Verification Workflow\n\", for details).\nIt could be handy whether you're traveling or just going about everyday life: I've always found life-logging footprint apps a bit awkward to use, so I baked my own footprint features right in to track daily routines as well. I don't want to turn this into a full-on product pitch, so I'll stop here. If you're interested, feel free to give it a spin.\nNyatabi: AI Travel Planner App - App Store\nDownload Nyatabi: AI Travel Planner by Moeru AI on the App Store. See screenshots, ratings and reviews, user tips, and more apps like Nyatabi: AI Travel Planner…\nApp Store\nAI in the Trenches\nA Love-Hate Relationship with Claude\nI had a backup Claude alt account that managed to hold out for over two weeks, so I decided to upgrade it. Went from Pro to Max, only to get slapped with an instant ban—no refund, either. I was so anxious that night that I stayed up by myself until 5 a.m. Eventually, I couldn't help setting up yet another account, and that one's somehow still alive.\nOn top of that, my $DRAM shares kept tumbling before I could break even, so those days felt like a brutal double blow from Anthropic and $DRAM. It also got me calculating the real cost of compute inflation: last year, a $20 Claude subscription felt like it could do so much; now, even the $200 Max tier barely scratches the surface. By comparison, Apple's $99/year developer membership is so cheap it's almost moving.\nOpenAI's \"God Tier\" Account and Kimi Falling Flat on Its Face\nThere was a funny little detour along the way. Around the 20th, I noticed a bug in OpenAI: an old 20x subscription was still usable even after downgrading or canceling. I honestly thought I'd struck gold with some chosen \"god-tier\" account. But by day five of freeloading, the bug got patched and my quota went straight to zero.\nThen on the 23rd, I dropped $19 on Kimi, wanting to see how it compared to $20 Claude. I asked it to write a website footer—and before it even finished, barely ten minutes in, I slammed right into a 5-hour rate limit. Might as well just call yourselves QueueShot AI. When it comes to domestic models, everyone should just use DeepSeek—what are the rest of these garbage knockoffs even doing? DeepSeek is the only one that can actually play: no token sales, no bullshit. The API pricing is right there: take it or leave it. The TPS is right there too—DeepSeek 4.1 Flash pushes over 200 TPS, and at those prices, burn through as much as you want.\nUnlike Kimi—their greed this time is honestly shameless: zero compute power, but pulling that classic Lei Jun artificial scarcity playbook and taking users for fools to the extreme.\nRyugi (流儀) — Open-Source Claude Artifacts\nAfter getting jerked around like that, I thought: why not just build my own version of Claude Artifacts? I genuinely love using that feature. For docs, artboard designs, and architecture sketches, it's just so damn good—a product genuinely made with care.\nBut being locked into Claude's proprietary subscription was a dealbreaker. So what choice did I have? Build it myself.\nClaude Artifacts support five types, and the ones I use most are Artboard, Document, and HTML. Sick of taking Anthropic's nonsense, I cobbled together a standalone workbench called \"Ryugi\" (\nryugi.innei.dev\n).\nBuilding this brought an unexpected bonus too: it completely changed my view of Codex's design skills. I used to think Codex was garbage at design, and just on the 10th I had tweeted about how miserable it was trying to write UI with it. But once I plugged it into Ryugi's Artboard workflow, it turned out to be surprisingly solid—I guess I was just using it wrong before. To my surprise, that tweet blew up, racking up 93K impressions and over 700 bookmarks.\nI've been using it for a few days now, putting it through heavy daily use and constantly refining it. The cloud environment is live too, so now it helps me brainstorm, work on designs, hash out architecture docs, and even knock out small feature requests on the side.\nThe experience genuinely captures the vibe of Claude Artifacts now. Hooking this workflow up to other harnesses—like DeepSeek or Codex—makes them dramatically more useful. If you haven't tried it yet, you really should.\nRepository\n· Innei\n1.1k\nartideck\nArtideck — Artifacts for coding agents, made to decide with you. Your agent draws artboards, design docs, whiteboards, decks, and verify reports; you pick, comment, and pass right on the page.\nJavaScript\nHere are a few UI designs and animations I generated using DeepSeek, Codex, and Grok:\nDocument · 历史回看 · Ryugi\nView “Document · 历史回看” on Ryugi Cloud, an artboard artifact.\nRyugi\n简单模式 · 描述显隐 · Ryugi\nView “简单模式 · 描述显隐” on Ryugi Cloud, an artboard artifact.\nRyugi\nLobeHub · AI Provider 接入 · Ryugi\nView “LobeHub · AI Provider 接入” on Ryugi Cloud, an artboard artifact.\nRyugi\n室内乐与夏日小品 · Nine Pieces · Ryugi\nView “室内乐与夏日小品 · Nine Pieces” on Ryugi Cloud, an HTML artifact.\nRyugi\nLobeHub Bids Farewell to AntD\nOn the work front: I've been here for almost a year now. Back when I first joined, I declared that I was going to ditch AntD once and for all. That turned into a ten-month marathon, but on the 9th of this month, I finally pulled it off—migrating everything over to\n@base_ui\n+\nStyleX\n(meaning\nlobe-ui\nv6).\nLooking back at the numbers, the engineering scale was pretty wild:\nlobe-ui\nrewrote 54 components on top of Base UI, and AntD dependencies in\nlobe-editor\n,\nlobe-charts\n, and\nlobe-icons\nwere completely eliminated.\nThe main repo has over 11,000 TypeScript files. Replacing the underlying component library spanned 28 PRs and touched 3,242 files, with the single largest PR modifying 1,040 files.\nAlong the way, we also migrated our CSS-in-JS setup to StyleX, slashing the original 179 emotion files down to just 3. The most satisfying part was running 5 agents across parallel branches: in three and a half hours, they plowed through 84 commits. We then ran regression tests across 45 routes using 1,000 screenshot comparisons and computed-style diffs, reliably catching 4 regressions.\nGetting rid of AntD paid off right away. Bundle sizes shrank dramatically, and pages feel noticeably snappier. Thinking back, before AI agents existed, a core refactor of this scale would have easily taken an entire team a full quarter of grinding. But with today's models being so capable, I managed to knock out this massive project almost entirely on my own.\nThe Story Ends Here\nThroughout October, blind dates from family and friends were nonstop, but most of the time chatting was pretty draining. Earlier in the month, I tweeted a rant saying some WeChat chats feel like \"an LLM running on a potato server, taking hours of inference just to spit out a few characters, and if you don't send a request, you'll never get a response.\" That tweet unexpectedly racked up over 70,000 views, and predictably enough, I got hit with the \"you're a nice guy\" card in real life soon after.\nBut just a few days later, through another blind date, I unexpectedly met someone I could genuinely click with—something that hadn't happened in a long time.\nI find myself wanting deeper conversations lately—talking about fundamental values, life outlooks, and thoughts on the future. In day-to-day life, finding someone who can actually match that energy is rare. But that night—which also happened to be our last conversation—we talked about so much. Beyond having plenty of shared interests, what hit hardest was a real resonance in who we are deep down. Just knowing someone on that exact same wavelength actually exists was a wonderful, lucky surprise.\nUnfortunately, she felt our personalities were just too similar to be a good match. In the end, we parted ways gracefully, and that was where the story ended.\nTurning My Resume into a Canvas\nAnother project I spent a lot of time on was completely rebuilding my personal resume page for Programmer's Day on October 24, launching it at\nresume.innei.in/lab/\n.\nThe spark was simple: surfing online recently, I saw a few personal sites and resumes that looked amazing, so I wanted to bring my own ideas into the mix and polish up something of my own. A traditional single-page format can't hold very much, so I turned it into a canvas you can freely pan, zoom, and explore—connecting all the projects I've worked on and milestones I've reached over the six or seven years since college into one continuous timeline.\nWorking on this canvas also ended up unlocking some new skills. To give the page some fitting background music, I dove into arranging with realistic virtual instruments, tweaking synthesis, and fine-tuning the details (huge thanks to\n@wibus_wee\nfor walking me through Ozone mastering), and I even built an interactive sheet music display into the canvas.\nCramming a bunch of music arrangement and audio mastering just to build a resume was an unexpected bonus. Once I get around to picking music theory back up properly, I really should build an app for instruments and music theory.\nThanks for reading this far.\nAlso, I recently updated the background on this blog with dynamic nature scenes that change with the seasons and time of day. I even split the effect out into its own standalone preview page (\ninnei.in/dev-demos/backgrounds\n); if you're interested, feel free to click in and play around with it.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "http",
+      "content_source_url": "https://innei.in/en/notes/2026/10/24/2026-10-recap",
+      "content_chars": 11590,
+      "content_sha256": "cb786f0b463562637193ef21f36192c495aefde0393d4c53b6126258e30b7de8",
+      "content_fetched_at": "2026-11-30T02:39:51.038312+00:00",
+      "author": "innei",
+      "author_name": "Shiro (Innei)",
+      "author_url": "https://innei.in/posts",
+      "published_at": "2026-10-24T18:16:19+00:00",
+      "collected_at": "2026-11-30T02:35:04.802581+00:00",
+      "tags": [
+        "kind:publish",
+        "src:innei",
+        "via:rss",
+        "channel:rss"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://innei.in/posts",
+        "https://innei.in/en/notes/2026/10/24/2026-10-recap"
+      ],
+      "refs": {
+        "actor": {
+          "login": "innei",
+          "url": "https://innei.in/posts"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "innei",
+          "name": "Shiro (Innei)",
+          "home_url": "https://innei.in/posts"
+        },
+        "article": {
+          "title": "十月未央",
+          "url": "https://innei.in/en/notes/2026/10/24/2026-10-recap",
+          "content_sha256": "cb786f0b463562637193ef21f36192c495aefde0393d4c53b6126258e30b7de8"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "rss",
+        "collect_mode": "rss",
+        "time_precision": "exact",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": true,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "http"
+      }
+    }
+  ]
+}
