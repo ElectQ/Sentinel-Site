@@ -197,6 +197,10 @@
     "bundle_date": "2026-10-09",
     "emitted_at": "2026-10-09T01:07:22.377915+00:00"
   },
+  "anthropic-research:a:ed911eca189b0955": {
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
+  },
   "anthropic-research:a:fb6067b5bbd7a750": {
     "bundle_date": "2026-10-01",
     "emitted_at": "2026-10-01T00:27:30.801665+00:00"
@@ -3004,6 +3008,10 @@
     "bundle_date": "2026-10-01",
     "emitted_at": "2026-10-01T00:27:30.801665+00:00"
   },
+  "ibm-xforce:a:64688bdad960e98d": {
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
+  },
   "ibm-xforce:a:734c1cff8e96c24d": {
     "bundle_date": "2026-10-01",
     "emitted_at": "2026-10-01T00:27:30.801665+00:00"
@@ -3044,16 +3052,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3066,12 +3074,12 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:6a2afe9b9703d541": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3094,16 +3102,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-12-04",
-    "emitted_at": "2026-12-04T10:35:43.859148+00:00"
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -10379,6 +10387,10 @@
   },
   "yage-share:a:f6c12abf6a219b57": {
     "bundle_date": "2026-08-22"
+  },
+  "yage-share:a:f81fa1cbbc5d59ba": {
+    "bundle_date": "2026-12-05",
+    "emitted_at": "2026-12-05T02:50:34.658952+00:00"
   },
   "yage-share:a:f84b58bc39f57d10": {
     "bundle_date": "2026-11-28",
