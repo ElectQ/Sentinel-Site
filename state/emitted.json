@@ -189,6 +189,10 @@
     "bundle_date": "2026-11-04",
     "emitted_at": "2026-11-04T01:10:24.037473+00:00"
   },
+  "anthropic-research:a:df4f774c9301f60d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "anthropic-research:a:e214d358f05d6fdb": {
     "bundle_date": "2026-11-08",
     "emitted_at": "2026-11-08T00:20:39.724826+00:00"
@@ -1493,6 +1497,10 @@
     "bundle_date": "2026-11-04",
     "emitted_at": "2026-11-04T01:10:24.037473+00:00"
   },
+  "cymulate-blog:a:49737704254434cb": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "cymulate-blog:a:4f3754f863aec3ed": {
     "bundle_date": "2026-10-14",
     "emitted_at": "2026-10-14T00:13:27.625673+00:00"
@@ -2765,6 +2773,10 @@
     "baseline": true,
     "bundle_date": "baseline"
   },
+  "hacktron-blog:a:305f80f8eb4b9fba": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "hacktron-blog:a:33a761d51543b545": {
     "bundle_date": "2026-07-15"
   },
@@ -3064,16 +3076,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3086,12 +3098,12 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:6a2afe9b9703d541": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3114,16 +3126,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-12-08",
-    "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -3229,6 +3241,10 @@
   },
   "ivanti-advisory:a:baa9a344b6a79457": {
     "bundle_date": "2026-09-09"
+  },
+  "ivanti-advisory:a:bd17d112dc27050f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "ivanti-advisory:a:c8da9bade2e0c89c": {
     "baseline": true,
@@ -3438,6 +3454,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:0403b61fdcefac85": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:0409f393535d83c6": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
@@ -3449,6 +3469,14 @@
   "msrc:a:04a932107c15b706": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:0518206ee9b87f83": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:0553388c6b148929": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:058217983e216f9e": {
     "bundle_date": "2026-11-11",
@@ -3479,9 +3507,17 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:0749efefed2de5fe": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:076de2250be9ce62": {
     "bundle_date": "2026-11-01",
     "emitted_at": "2026-10-31T23:59:53.575402+00:00"
+  },
+  "msrc:a:07cc695b95b628e1": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:08434711d82c3dc9": {
     "bundle_date": "2026-10-16",
@@ -3499,6 +3535,10 @@
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
   },
+  "msrc:a:08ce491631a4ee89": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:09a6d549a9b3fa4b": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -3508,6 +3548,10 @@
     "baseline": true,
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
+  },
+  "msrc:a:09f920d8f44157f7": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:0a0bb2a9f653536a": {
     "bundle_date": "2026-10-17",
@@ -3546,6 +3590,10 @@
   "msrc:a:0de867fc357d3c56": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:0df796cdf782bdd1": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:0e799fe466915b74": {
     "bundle_date": "2026-11-14",
@@ -3595,6 +3643,10 @@
   "msrc:a:115203cbe6fe6e34": {
     "bundle_date": "2026-11-01",
     "emitted_at": "2026-10-31T23:59:53.575402+00:00"
+  },
+  "msrc:a:118d9a26b2b91a74": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:11bec659498f8236": {
     "bundle_date": "2026-10-17",
@@ -3663,6 +3715,10 @@
     "bundle_date": "2026-11-05",
     "emitted_at": "2026-11-05T01:24:40.529398+00:00"
   },
+  "msrc:a:16642c949ad7f8bf": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:167fd6a72d11f2e5": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -3722,6 +3778,10 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:1aa2e611ecbc2081": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:1af31e19a3eaa2be": {
     "bundle_date": "2026-10-28",
     "emitted_at": "2026-10-28T00:23:02.466942+00:00"
@@ -3758,6 +3818,10 @@
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
   },
+  "msrc:a:1cda54cfe94025b3": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:1d54618ef3689a96": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
@@ -3765,6 +3829,10 @@
   "msrc:a:1d5783965207eea3": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
+  },
+  "msrc:a:1da36be0e9b0242b": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:1dad0cc6a33c3b15": {
     "bundle_date": "2026-11-01",
@@ -3819,6 +3887,14 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:2207bdc0376f3af2": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:227b50cfb952d612": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:22b8c1191c9e3b28": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -3827,6 +3903,10 @@
   "msrc:a:232b2c32bbc1b34f": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:24650a49a96b018f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:251acc6e20ce889a": {
     "bundle_date": "2026-11-20",
@@ -3876,6 +3956,10 @@
   "msrc:a:292476c92fa6fe5d": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:294fc65b3915fb18": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:2954cadfd6505057": {
     "baseline": true,
@@ -3981,6 +4065,10 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:3022d447ee13b3a7": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:308133db32acfa74": {
     "bundle_date": "2026-10-28",
     "emitted_at": "2026-10-28T00:23:02.466942+00:00"
@@ -4005,6 +4093,10 @@
   "msrc:a:31815a8068bf8e7c": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
+  },
+  "msrc:a:31958e3d70ebf9f5": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:31ae1c96461a1864": {
     "bundle_date": "2026-11-20",
@@ -4068,9 +4160,17 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:35616436baa26c85": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:356f3a2b7b2afc4e": {
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
+  },
+  "msrc:a:359bbad9ab943890": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:35c1e397439931e2": {
     "bundle_date": "2026-11-14",
@@ -4365,6 +4465,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:4ce2aafa5f6fab1a": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:4d9cd78219f1b766": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -4394,9 +4498,17 @@
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
   },
+  "msrc:a:4e5adb38de3ad5a2": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:4e897b45c8e73e84": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
+  },
+  "msrc:a:4e94747a3177fd8c": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:4e9c644242c40e63": {
     "bundle_date": "2026-11-14",
@@ -4448,6 +4560,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:5264bc2d03385393": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:535f5c9b09698320": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -4472,6 +4588,10 @@
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
   },
+  "msrc:a:54551a83ad04fbc0": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:545cd74f319c0a63": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -4483,6 +4603,10 @@
   "msrc:a:54bc4c47f430fc58": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
+  },
+  "msrc:a:5565109fd5c633ca": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:56270f5b6a13b4e5": {
     "bundle_date": "2026-11-14",
@@ -4501,6 +4625,14 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:57eb952a486cd2b6": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:57f7da097cc9deb5": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:58179c310af80858": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -4508,6 +4640,10 @@
   "msrc:a:581ff0c47fa61da7": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:58773d037989f00d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:58b8bcc7f1eb9284": {
     "bundle_date": "2026-11-11",
@@ -4584,6 +4720,14 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:5d1de5a190261502": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:5d4962c0fb21862e": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:5d49c688089d1d23": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -4617,6 +4761,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:5eadf1d2416355d1": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:5f4bc8f7786c3acc": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
@@ -4642,6 +4790,10 @@
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
   },
+  "msrc:a:609dd98506c42e1b": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:60dbfcb238d0d8fb": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -4649,6 +4801,10 @@
   "msrc:a:60fb0083fc4d4cf9": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:6150b0214ad1e76a": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:6192439749fcd70e": {
     "bundle_date": "2026-10-16",
@@ -4736,6 +4892,10 @@
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
   },
+  "msrc:a:664e6c509df79b6f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:670bf0bea333515f": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
@@ -4782,6 +4942,10 @@
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
   },
+  "msrc:a:6a1cc986ad60ac7d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:6a2e9d577a809f8d": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -4797,6 +4961,10 @@
   "msrc:a:6b9aa0664452701f": {
     "bundle_date": "2026-10-23",
     "emitted_at": "2026-10-22T23:56:04.895191+00:00"
+  },
+  "msrc:a:6c7cb79ed203e9c7": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:6c9bbf41db2408d1": {
     "bundle_date": "2026-11-11",
@@ -4903,6 +5071,10 @@
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
   },
+  "msrc:a:745274c5eb759d84": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:749621e2cdd4d644": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -4976,6 +5148,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:7a37898be8abcf74": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:7a7698d0244c3e47": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -5018,6 +5194,18 @@
     "bundle_date": "2026-10-23",
     "emitted_at": "2026-10-22T23:56:04.895191+00:00"
   },
+  "msrc:a:7c1eecf44e08f1ec": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:7c1efbb29b6a5116": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:7c4701b8597d721f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:7c7d0982a3a9b10d": {
     "bundle_date": "2026-11-05",
     "emitted_at": "2026-11-05T01:24:40.529398+00:00"
@@ -5046,9 +5234,25 @@
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
   },
+  "msrc:a:7dcda4a78b8957b5": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:7e25e120e1725555": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:7e68001c6ba43336": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:7ecc6e01b6245018": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:7f226ffc09bfa9f5": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:8049bf8d18ea4f3a": {
     "bundle_date": "2026-10-21",
@@ -5118,6 +5322,10 @@
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
   },
+  "msrc:a:844de74fceb3d227": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:846491eb7b0d1049": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
@@ -5179,6 +5387,14 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:89dd6d7f047ac910": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:8a12e22885b2d6cb": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:8a766f28686171e2": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
@@ -5195,9 +5411,17 @@
     "bundle_date": "2026-11-01",
     "emitted_at": "2026-10-31T23:59:53.575402+00:00"
   },
+  "msrc:a:8be6d05933894e11": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:8c3fe8b806830181": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:8c473ec332f4dbd2": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:8c663cfbbd6dffb4": {
     "bundle_date": "2026-11-14",
@@ -5282,6 +5506,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:92e80075cb22e185": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:9302220990cf4773": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -5293,6 +5521,10 @@
   "msrc:a:9339216391f18f68": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:9360e9925f4fb5f3": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:93faa0bd5cf467be": {
     "bundle_date": "2026-10-29",
@@ -5340,9 +5572,17 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:98d456f48d4e580a": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:9904bd3870fdf113": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:99267846764719d4": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:9926c71ec454ae3f": {
     "bundle_date": "2026-10-17",
@@ -5408,6 +5648,10 @@
     "bundle_date": "2026-11-05",
     "emitted_at": "2026-11-05T01:24:40.529398+00:00"
   },
+  "msrc:a:9cbf3534632bc924": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:9cd1aed286a105bf": {
     "bundle_date": "2026-10-21",
     "emitted_at": "2026-10-20T23:44:37.431569+00:00"
@@ -5419,6 +5663,10 @@
   "msrc:a:9dd5f3926b1e540c": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:9e0bf0f4ddecade6": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:9e5299e664a04083": {
     "bundle_date": "2026-10-29",
@@ -5448,6 +5696,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:a1677a5232d0fa40": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:a1bd3a411af8a5c6": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -5476,6 +5728,10 @@
   "msrc:a:a3bcf22c3d6c7372": {
     "bundle_date": "2026-10-21",
     "emitted_at": "2026-10-20T23:44:37.431569+00:00"
+  },
+  "msrc:a:a47f67ca1937dffa": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:a504bc444ef366c8": {
     "bundle_date": "2026-10-17",
@@ -5521,6 +5777,14 @@
   "msrc:a:a7236ecad834e622": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:a7b67c7502dcf279": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:a7f4a55ccac40fee": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:a801b48fbcd10016": {
     "bundle_date": "2026-10-28",
@@ -5581,9 +5845,17 @@
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
   },
+  "msrc:a:aaf44a6f8d46fd74": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:ab5eda3127940a58": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
+  },
+  "msrc:a:ab9dfccffed84cd6": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:abbf34c7c4449f34": {
     "baseline": true,
@@ -5595,9 +5867,17 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:ac0a605ac55dfbb7": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:accd2e8a61bf6d77": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:ace7b85d59f44e53": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:acf3ba7e4510df95": {
     "bundle_date": "2026-11-14",
@@ -5677,6 +5957,10 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:b31220c27039309d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:b348fa08781d324c": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -5718,6 +6002,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:b4f91a82638e42b4": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:b51465391ef67d17": {
     "bundle_date": "2026-11-17",
     "emitted_at": "2026-11-17T03:37:49.483584+00:00"
@@ -5758,6 +6046,10 @@
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
   },
+  "msrc:a:b8cbd8264b447e85": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:b93cac1e6481ef6a": {
     "bundle_date": "2026-10-29",
     "emitted_at": "2026-10-29T00:43:44.334897+00:00"
@@ -5769,6 +6061,10 @@
   "msrc:a:b955eedc80e661ff": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
+  },
+  "msrc:a:b9d6e146cb480585": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:ba34234d0822177e": {
     "bundle_date": "2026-10-16",
@@ -5794,6 +6090,10 @@
     "baseline": true,
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
+  },
+  "msrc:a:bbe774013e122acf": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:bc2098691c7573b1": {
     "bundle_date": "2026-10-16",
@@ -5896,6 +6196,10 @@
     "bundle_date": "2026-11-01",
     "emitted_at": "2026-10-31T23:59:53.575402+00:00"
   },
+  "msrc:a:c1a01b03df549e49": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:c1bcfba9c1f1902a": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -5933,10 +6237,18 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:c3dbe13e86b3101e": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:c3eca959d18e4565": {
     "baseline": true,
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
+  },
+  "msrc:a:c430f886b833ba82": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:c45a2d44c3d6d24a": {
     "bundle_date": "2026-11-01",
@@ -5995,6 +6307,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:c662df366769dc3d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:c7433b924f3c11b2": {
     "bundle_date": "2026-11-21",
     "emitted_at": "2026-11-21T02:03:38.277820+00:00"
@@ -6007,6 +6323,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:c7aaeab9d107756f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:c84faf9461ad3925": {
     "bundle_date": "2026-10-26",
     "emitted_at": "2026-10-25T23:07:38.549988+00:00"
@@ -6015,6 +6335,10 @@
     "baseline": true,
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
+  },
+  "msrc:a:c91c94511c0888c9": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:c91e3c0a023c6c82": {
     "bundle_date": "2026-10-29",
@@ -6052,6 +6376,10 @@
   "msrc:a:cae5b2606a5bb7fd": {
     "bundle_date": "2026-10-21",
     "emitted_at": "2026-10-20T23:44:37.431569+00:00"
+  },
+  "msrc:a:cb1b18ffa080ef39": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:cb4c822a8471805b": {
     "baseline": true,
@@ -6126,6 +6454,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:cedb4a7474e3573a": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:cf0c20c9d5ab7b04": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -6142,6 +6474,10 @@
   "msrc:a:d078ae182673a8dd": {
     "bundle_date": "2026-10-23",
     "emitted_at": "2026-10-22T23:56:04.895191+00:00"
+  },
+  "msrc:a:d0973a3e27411489": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:d1313a6ee7cd1a42": {
     "bundle_date": "2026-11-14",
@@ -6231,9 +6567,17 @@
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
   },
+  "msrc:a:d6b9e2bce7d2d26b": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:d6bc48cdbd65e536": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:d6c82bf8bcc3cfef": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:d730fe40f336c2bc": {
     "bundle_date": "2026-12-08",
@@ -6242,6 +6586,14 @@
   "msrc:a:d7a45987a9204217": {
     "bundle_date": "2026-10-27",
     "emitted_at": "2026-10-27T00:19:34.149635+00:00"
+  },
+  "msrc:a:d83151f73c97de3e": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
+  "msrc:a:d833160bd6f22787": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:d8a980ecd17aa9f4": {
     "bundle_date": "2026-10-16",
@@ -6280,6 +6632,10 @@
     "bundle_date": "2026-12-04",
     "emitted_at": "2026-12-04T10:35:43.859148+00:00"
   },
+  "msrc:a:db8782759a7beb7d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:db9ef08d13bf74ac": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -6291,6 +6647,10 @@
   "msrc:a:dc6c73fb4d1805c1": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
+  },
+  "msrc:a:dd999e07c3ce41cc": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:ddb573b59e68dcf8": {
     "bundle_date": "2026-11-14",
@@ -6337,6 +6697,10 @@
   "msrc:a:e002f88d431a7bfd": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
+  },
+  "msrc:a:e010f17eae879531": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:e02313ded4d71c2e": {
     "bundle_date": "2026-10-16",
@@ -6439,6 +6803,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:e76c8812d5640f62": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:e7735eae03a6e4ed": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -6497,6 +6865,10 @@
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
   },
+  "msrc:a:ebefae27268241a4": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:ec62c8908ed08028": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -6527,6 +6899,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:eef77fd1ec2f3364": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:ef0cf262b93871eb": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -6534,6 +6910,10 @@
   "msrc:a:ef87039b45b713bc": {
     "bundle_date": "2026-12-08",
     "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+  },
+  "msrc:a:ef954700dd111bee": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:eff75884562c827a": {
     "bundle_date": "2026-10-17",
@@ -6585,6 +6965,10 @@
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
   },
+  "msrc:a:f2e01772b82d6361": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:f336b572a6b4777f": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -6615,9 +6999,17 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:f50f155c0b9188ce": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:f53e70f68be55842": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
+  },
+  "msrc:a:f53f5d1d8b022058": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:f545b53092307dfc": {
     "bundle_date": "2026-11-11",
@@ -6627,6 +7019,10 @@
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
   },
+  "msrc:a:f6706e71624adf57": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:f6886c6259919803": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -6634,6 +7030,10 @@
   "msrc:a:f6e7fe542d767041": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "msrc:a:f6f847012f349f8f": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:f6fadcb37c7fce08": {
     "bundle_date": "2026-11-14",
@@ -6655,6 +7055,10 @@
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
   },
+  "msrc:a:fa7a1c9500ad4983": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:fa9627f0c90675f0": {
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
@@ -6662,6 +7066,10 @@
   "msrc:a:fa9fa8e85460abb9": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
+  },
+  "msrc:a:fac09cac04fab86a": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:fae6f88814c06b18": {
     "bundle_date": "2026-10-16",
@@ -6733,6 +7141,10 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "msrc:a:fe0ed791a82b3d4d": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "msrc:a:fe3e82d658d43dde": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
@@ -6765,6 +7177,10 @@
   "msrc:a:ff854adfbcc69e88": {
     "bundle_date": "2026-11-01",
     "emitted_at": "2026-10-31T23:59:53.575402+00:00"
+  },
+  "msrc:a:ff9d8a1f5e80f019": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "msrc:a:ffd08c7b744be091": {
     "bundle_date": "2026-11-01",
@@ -9514,6 +9930,10 @@
   "yage-share:a:444a5af5b4dff036": {
     "bundle_date": "2026-08-22"
   },
+  "yage-share:a:44b19d25902184de": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "yage-share:a:44e1143d9774ce95": {
     "bundle_date": "2026-08-19"
   },
@@ -10099,6 +10519,10 @@
   "yage-share:a:a97c7593720d9a2d": {
     "bundle_date": "2026-08-03"
   },
+  "yage-share:a:ab56e34a9c02a6fe": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "yage-share:a:ae1f7145caed9fe1": {
     "bundle_date": "2026-08-17"
   },
@@ -10619,6 +11043,10 @@
   "zdi-advisories:a:0117a22752170e7c": {
     "bundle_date": "2026-08-13"
   },
+  "zdi-advisories:a:011bed6a30299f49": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:0120a1254f09407c": {
     "bundle_date": "2026-11-25",
     "emitted_at": "2026-11-25T04:03:14.229763+00:00"
@@ -10781,6 +11209,10 @@
     "bundle_date": "2026-10-24",
     "emitted_at": "2026-10-23T23:48:09.592091+00:00"
   },
+  "zdi-advisories:a:0f785e8689f07beb": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:0f9b0d0e2956054a": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -10808,6 +11240,10 @@
   },
   "zdi-advisories:a:11bb9f270215debd": {
     "bundle_date": "2026-07-31"
+  },
+  "zdi-advisories:a:11e5c7e3a0fbacf5": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:128a9cef7ef81236": {
     "bundle_date": "2026-08-14"
@@ -10850,6 +11286,10 @@
   "zdi-advisories:a:15ca6c02b210cace": {
     "bundle_date": "2026-10-30",
     "emitted_at": "2026-10-30T00:44:40.792458+00:00"
+  },
+  "zdi-advisories:a:160221e57c91b918": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:163d34c966aab4f6": {
     "bundle_date": "2026-11-25",
@@ -10906,6 +11346,10 @@
   },
   "zdi-advisories:a:1c205e12cc31ef6f": {
     "bundle_date": "2026-07-30"
+  },
+  "zdi-advisories:a:1cf669388b767dcf": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:1da4fd52df26606f": {
     "bundle_date": "2026-10-16",
@@ -10965,6 +11409,10 @@
   "zdi-advisories:a:24224457d219b617": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
+  },
+  "zdi-advisories:a:254ebdab941dfe92": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:25ab2a50519ba01e": {
     "bundle_date": "2026-11-14",
@@ -11382,6 +11830,10 @@
     "bundle_date": "2026-11-19",
     "emitted_at": "2026-11-19T02:27:18.730002+00:00"
   },
+  "zdi-advisories:a:51b71c61976302d3": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:51f0c033814f297a": {
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
@@ -11419,6 +11871,10 @@
   "zdi-advisories:a:53c4b63dd3e9d508": {
     "bundle_date": "2026-09-11"
   },
+  "zdi-advisories:a:5402f278a8e7daca": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:550a6224732ec7a4": {
     "bundle_date": "2026-09-11"
   },
@@ -11450,6 +11906,10 @@
   },
   "zdi-advisories:a:57e1300c17061cc0": {
     "bundle_date": "2026-08-25"
+  },
+  "zdi-advisories:a:57e14bb2aa065d89": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:58a6f63b8a7d1c93": {
     "bundle_date": "2026-10-14",
@@ -11577,6 +12037,10 @@
   "zdi-advisories:a:674c6b42b6ec1512": {
     "bundle_date": "2026-10-27",
     "emitted_at": "2026-10-27T00:19:34.149635+00:00"
+  },
+  "zdi-advisories:a:67a3caa21c48557c": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:6931265f27123a7b": {
     "bundle_date": "2026-10-16",
@@ -12205,6 +12669,10 @@
     "bundle_date": "2026-11-19",
     "emitted_at": "2026-11-19T02:27:18.730002+00:00"
   },
+  "zdi-advisories:a:99718a34869d2801": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:99b9d827acbf43eb": {
     "bundle_date": "2026-11-25",
     "emitted_at": "2026-11-25T04:03:14.229763+00:00"
@@ -12706,6 +13174,10 @@
   "zdi-advisories:a:c924282d5005bc49": {
     "bundle_date": "2026-08-13"
   },
+  "zdi-advisories:a:c9371c750fa89d47": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:c94ca27c131d87a1": {
     "bundle_date": "2026-11-12",
     "emitted_at": "2026-11-12T02:11:11.674851+00:00"
@@ -13068,6 +13540,10 @@
   "zdi-advisories:a:ebf4c5b7c3c584d1": {
     "bundle_date": "2026-09-15"
   },
+  "zdi-advisories:a:ec61151bb1266783": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
+  },
   "zdi-advisories:a:ecc460b82b903987": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
@@ -13112,6 +13588,10 @@
   "zdi-advisories:a:f0c35ec8289e23ab": {
     "bundle_date": "2026-12-08",
     "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+  },
+  "zdi-advisories:a:f0e7a37a779b8018": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   },
   "zdi-advisories:a:f1591f00917a3c07": {
     "bundle_date": "2026-10-27",
@@ -13394,5 +13874,9 @@
   "zusda:a:eeac83bf6414ca2b": {
     "bundle_date": "2026-11-14",
     "emitted_at": "2026-11-14T01:22:17.802167+00:00"
+  },
+  "zusda:a:f687342d3356c2bf": {
+    "bundle_date": "2026-12-09",
+    "emitted_at": "2026-12-09T05:27:22.973924+00:00"
   }
 }
