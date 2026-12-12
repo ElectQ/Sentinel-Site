@@ -3172,16 +3172,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3194,12 +3194,12 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:6a2afe9b9703d541": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3222,16 +3222,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-12-11",
-    "emitted_at": "2026-12-11T10:50:17.256053+00:00"
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -4307,6 +4307,10 @@
   "msrc:a:36972463bc876142": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:377bf5d26cd5d606": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "msrc:a:380157bb81f2eff3": {
     "bundle_date": "2026-10-16",
@@ -5736,6 +5740,10 @@
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
   },
+  "msrc:a:9971c216f0844e33": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
+  },
   "msrc:a:999bdc3d532d8b36": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
@@ -6950,6 +6958,10 @@
   "msrc:a:e453d636de297dc1": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
+  },
+  "msrc:a:e5b1d3878f59d5e5": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "msrc:a:e63107aa50370aef": {
     "bundle_date": "2026-10-17",
@@ -8176,6 +8188,10 @@
   "safebreach-blog:a:585510079149d717": {
     "bundle_date": "2026-08-20"
   },
+  "safebreach-blog:a:5c770ded6513c5fe": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
+  },
   "safebreach-blog:a:66e2eab7f6d68eff": {
     "bundle_date": "2026-08-22"
   },
@@ -8956,6 +8972,10 @@
   "unknowncheats-ac:a:151e108a894d59e1": {
     "bundle_date": "2026-09-14"
   },
+  "unknowncheats-ac:a:16c03f3a5b3052c1": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
+  },
   "unknowncheats-ac:a:18133cbf7a1c6638": {
     "bundle_date": "2026-09-27"
   },
@@ -9680,6 +9700,10 @@
     "bundle_date": "2026-11-05",
     "emitted_at": "2026-11-05T01:24:40.529398+00:00"
   },
+  "whiteknightlabs-blog:a:a4f1d9372c2e3192": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
+  },
   "whiteknightlabs-blog:a:b42a31f19c8f2528": {
     "baseline": true,
     "bundle_date": "baseline"
@@ -10086,6 +10110,10 @@
   },
   "yage-share:a:2f43f6c3b58deeb4": {
     "bundle_date": "2026-07-29"
+  },
+  "yage-share:a:2f87b9c022403226": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "yage-share:a:30e2b85c6d94be96": {
     "bundle_date": "2026-08-20"
@@ -11066,6 +11094,10 @@
   "yage-share:a:d976a83be87edf41": {
     "bundle_date": "2026-10-30",
     "emitted_at": "2026-10-30T00:44:40.792458+00:00"
+  },
+  "yage-share:a:d9d82bf3f2047661": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "yage-share:a:da09ca92898b92fe": {
     "bundle_date": "2026-10-14",
@@ -12598,6 +12630,10 @@
   },
   "zdi-advisories:a:7a2c7ac08b19722c": {
     "bundle_date": "2026-09-24"
+  },
+  "zdi-advisories:a:7a9ab3ac91f23395": {
+    "bundle_date": "2026-12-12",
+    "emitted_at": "2026-12-12T10:56:25.894513+00:00"
   },
   "zdi-advisories:a:7b9c3a4518d5d729": {
     "bundle_date": "2026-11-11",
