@@ -149,6 +149,10 @@
     "bundle_date": "2026-12-11",
     "emitted_at": "2026-12-11T10:50:17.256053+00:00"
   },
+  "anthropic-research:a:4bea77cb7ad81175": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "anthropic-research:a:543233bf7b252649": {
     "bundle_date": "2026-10-28",
     "emitted_at": "2026-10-28T00:23:02.466942+00:00"
@@ -173,6 +177,10 @@
     "bundle_date": "2026-11-26",
     "emitted_at": "2026-11-26T03:27:19.335036+00:00"
   },
+  "anthropic-research:a:a7c55c69828282dc": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "anthropic-research:a:a842dc410cb55f4f": {
     "bundle_date": "2026-10-10",
     "emitted_at": "2026-10-10T00:39:58.428209+00:00"
@@ -180,6 +188,10 @@
   "anthropic-research:a:b407e87d584347be": {
     "bundle_date": "2026-10-13",
     "emitted_at": "2026-10-13T02:29:46.214752+00:00"
+  },
+  "anthropic-research:a:ba69678fc758ae86": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "anthropic-research:a:bf6986b39fbc3713": {
     "bundle_date": "2026-10-24",
@@ -2274,6 +2286,10 @@
     "bundle_date": "2026-10-14",
     "emitted_at": "2026-10-14T00:13:27.625673+00:00"
   },
+  "forti-ir:a:45ed3ff191e93a65": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "forti-ir:a:464c40fe6b7a8466": {
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
@@ -2814,6 +2830,10 @@
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
+  "guysrd:a:41f7b9119b6114ea": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "guysrd:a:688b0205bd1a9b0e": {
     "baseline": true,
     "bundle_date": "baseline",
@@ -3180,20 +3200,20 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:288f1dd41064739d": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3206,12 +3226,12 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:6a2afe9b9703d541": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3234,16 +3254,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-12-14",
-    "emitted_at": "2026-12-14T09:26:35.588104+00:00"
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -6190,6 +6210,10 @@
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
   },
+  "msrc:a:b69c46f5b8d22c26": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "msrc:a:b75254379f9b2b7a": {
     "bundle_date": "2026-10-16",
     "emitted_at": "2026-10-16T01:17:18.454347+00:00"
@@ -8189,6 +8213,10 @@
     "bundle_date": "2026-10-14",
     "emitted_at": "2026-10-14T00:13:27.625673+00:00"
   },
+  "safebreach-blog:a:3311500dcd9d5937": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "safebreach-blog:a:35ec4da1702cbdf9": {
     "bundle_date": "2026-07-18"
   },
@@ -9361,6 +9389,10 @@
     "bundle_date": "2026-11-02",
     "emitted_at": "2026-11-02T00:30:11.011443+00:00"
   },
+  "unknowncheats-ac:a:ba66ed008490eebe": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
+  },
   "unknowncheats-ac:a:bab7a4ada9b14154": {
     "bundle_date": "2026-08-24"
   },
@@ -9462,6 +9494,10 @@
   },
   "unknowncheats-ac:a:e0394e312fa3ea10": {
     "bundle_date": "2026-07-29"
+  },
+  "unknowncheats-ac:a:e2a0e43008c5f842": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "unknowncheats-ac:a:e2f1fe8abb439b7b": {
     "bundle_date": "2026-11-11",
@@ -10141,6 +10177,10 @@
   "yage-share:a:32e3156e4828667a": {
     "bundle_date": "2026-10-24",
     "emitted_at": "2026-10-23T23:48:09.592091+00:00"
+  },
+  "yage-share:a:33899319c09958b5": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "yage-share:a:33c60e6644e868ff": {
     "bundle_date": "2026-10-02",
@@ -11138,6 +11178,10 @@
   "yage-share:a:dc0cb01b8f7ed2fa": {
     "bundle_date": "2026-10-17",
     "emitted_at": "2026-10-16T23:24:35.002894+00:00"
+  },
+  "yage-share:a:dda4648a650f7548": {
+    "bundle_date": "2026-12-15",
+    "emitted_at": "2026-12-15T15:20:32.356528+00:00"
   },
   "yage-share:a:ddbf3f77af80d291": {
     "bundle_date": "2026-07-28"
