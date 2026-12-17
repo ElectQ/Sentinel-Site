@@ -380,6 +380,10 @@
     "baseline": true,
     "bundle_date": "baseline"
   },
+  "bhis-blog:a:51a6820fda9570cc": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
+  },
   "bhis-blog:a:537292b2e4e9e3f1": {
     "bundle_date": "2026-08-27"
   },
@@ -741,6 +745,10 @@
   "bruteratel-blog:a:dfc837ca9eb7ddb8": {
     "baseline": true,
     "bundle_date": "baseline"
+  },
+  "cisco-advisory:a:0138e56aed533ca0": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "cisco-advisory:a:024ba084d0f05497": {
     "bundle_date": "2026-09-15"
@@ -1196,6 +1204,10 @@
   "cisco-advisory:a:bcebe223d3effcba": {
     "bundle_date": "2026-09-17"
   },
+  "cisco-advisory:a:bedf8f5c7103c6bf": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
+  },
   "cisco-advisory:a:c0403fd65e3b0770": {
     "bundle_date": "2026-10-22",
     "emitted_at": "2026-10-21T23:57:16.782910+00:00"
@@ -1612,6 +1624,10 @@
     "bundle_date": "2026-12-03",
     "emitted_at": "2026-12-02T16:39:57.721846+00:00"
   },
+  "cymulate-blog:a:c8a5cf36764f3436": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
+  },
   "cymulate-blog:a:cf89b1d3159d3991": {
     "bundle_date": "2026-08-04"
   },
@@ -1789,6 +1805,10 @@
   },
   "denizhalil-blogs:a:412819e4bd2a1db0": {
     "bundle_date": "2026-08-18"
+  },
+  "denizhalil-blogs:a:43779566a8a524a6": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "denizhalil-blogs:a:45a7eea83f8329d4": {
     "baseline": true,
@@ -3204,20 +3224,20 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:0ed9df84a952389a": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:13ab8055a95f1fa9": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:13bf1da4d5efb8a1": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:288f1dd41064739d": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:5e72a8cae2418bb2": {
     "baseline": true,
@@ -3230,12 +3250,12 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:6a2afe9b9703d541": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:8920ef59b3b9441c": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:8d029416a9572e74": {
     "baseline": true,
@@ -3258,16 +3278,16 @@
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
   },
   "innei:a:c88c6b17f9a6ce94": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:d46f8fd1f7bcdbfe": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:da0a39ae92f40268": {
-    "bundle_date": "2026-12-16",
-    "emitted_at": "2026-12-16T09:28:38.187524+00:00"
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "innei:a:e6905fe41e05089d": {
     "baseline": true,
@@ -3981,6 +4001,10 @@
     "baseline": true,
     "bundle_date": "baseline",
     "emitted_at": "2026-10-15T09:33:08.885118+00:00"
+  },
+  "msrc:a:1a8c90dac72fa1a8": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "msrc:a:1aa2e611ecbc2081": {
     "bundle_date": "2026-12-09",
@@ -6635,6 +6659,10 @@
     "bundle_date": "2026-10-22",
     "emitted_at": "2026-10-21T23:57:16.782910+00:00"
   },
+  "msrc:a:bebaa80d1ede1f0f": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
+  },
   "msrc:a:bebe365d3bd9c80c": {
     "bundle_date": "2026-12-16",
     "emitted_at": "2026-12-16T09:28:38.187524+00:00"
@@ -7870,6 +7898,10 @@
     "bundle_date": "2026-10-27",
     "emitted_at": "2026-10-27T00:19:34.149635+00:00"
   },
+  "openai-research:a:0e6988a4ca575ba7": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
+  },
   "openai-research:a:1436e50ca9f4a521": {
     "bundle_date": "2026-10-08",
     "emitted_at": "2026-10-08T00:53:25.687102+00:00"
@@ -8966,6 +8998,10 @@
   "sonicwall-advisory:a:2cdf57b76a62fff9": {
     "baseline": true,
     "bundle_date": "baseline"
+  },
+  "sonicwall-advisory:a:2d72222ac08a5351": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "sonicwall-advisory:a:30c2027d99addbff": {
     "baseline": true,
@@ -10438,6 +10474,10 @@
   "yage-share:a:0a9b22e3714f000d": {
     "bundle_date": "2026-12-08",
     "emitted_at": "2026-12-08T07:02:36.745877+00:00"
+  },
+  "yage-share:a:0b138cc1e3fedcf4": {
+    "bundle_date": "2026-12-17",
+    "emitted_at": "2026-12-17T01:44:35.767234+00:00"
   },
   "yage-share:a:0b2d08471f3ce200": {
     "bundle_date": "2026-10-21",
