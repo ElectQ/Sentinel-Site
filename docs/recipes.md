@@ -60,3 +60,22 @@ locally.
 local branch is behind.
 **Fix**: `git pull --rebase --autostash` before every work session; rebase
 agent branches onto `origin/main` before opening PRs.
+
+### old article re-emitted after redirect
+**Symptom**: the same article (same canonical URL/external_id) is emitted on
+multiple days, often via a post/reply or tracking alias URL.
+**Diagnosis**: dedup against `seen`/`emitted` ran before `maybe_probe_new`
+resolved redirects, so an alias of an old canonical URL passed the diff and
+was emitted again after redirect correction.
+**Fix**: re-check `seen`, `emitted`, and same-run final URLs after redirect
+resolution, before enrichment/emission.
+**Evidence**: local regression tests in `tests/test_incremental_articles.py`.
+
+### Feishu failure blocks data commit
+**Symptom**: daily-pulse collection succeeds, but a failed Notify Feishu step
+skips the Commit data step and the day's bundle is lost.
+**Diagnosis**: the notify step is `if: always()` without `continue-on-error`,
+so its failure fails the job state before the next step runs.
+**Fix**: mark Notify Feishu with `continue-on-error: true` so notification
+failures stay visible without blocking the data commit.
+**Evidence**: workflow regression test in `tests/test_workflow.py`.

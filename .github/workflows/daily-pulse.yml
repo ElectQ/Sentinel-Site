@@ -60,6 +60,7 @@ jobs:
 
       - name: Notify Feishu
         if: always()
+        continue-on-error: true
         env:
           FEISHU_MODE: app
           FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}

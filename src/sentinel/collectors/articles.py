@@ -319,7 +319,7 @@ def collect_one(
         n for n in new_articles
         if f"{source.id}:{n['external_id']}" not in emitted
     ]
-    emit = [] if is_baseline else list(new_articles)
+    emit = [] if is_baseline else [dict(n) for n in new_articles]
     if is_baseline:
         for n in normalized:
             k = f"{source.id}:{n['external_id']}"
@@ -331,7 +331,16 @@ def collect_one(
                 }
     elif emit:
         emit = maybe_probe_new(emit)
-        emit = [content.enrich(article, source) for article in emit]
+        kept: list[dict[str, Any]] = []
+        final_urls: set[str] = set()
+        for article in emit:
+            url = article["url"]
+            key = f"{source.id}:{article['external_id']}"
+            if url in seen or url in final_urls or key in emitted:
+                continue
+            final_urls.add(url)
+            kept.append(article)
+        emit = [content.enrich(article, source) for article in kept]
 
     for n in normalized:
         url = n["url"]

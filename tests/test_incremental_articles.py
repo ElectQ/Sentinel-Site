@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from sentinel.collectors import articles, html_links, llm_fallback
 from sentinel.collectors.sources import Source
+from sentinel.normalize import external_id_for
 
 
 class CandidateFilteringTests(unittest.TestCase):
@@ -100,6 +101,92 @@ class CandidateFilteringTests(unittest.TestCase):
         records = state["sources"][self.source.id]["candidates"]
         self.assertTrue(records[old_url]["baseline"])
         self.assertTrue(records[new_url]["baseline"])
+
+
+class RedirectDeduplicationTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.source = Source(
+            id="example-blog",
+            name="Example Blog",
+            home_url="https://example.com/blog/",
+            collect_mode="rss",
+            rss_url="https://example.com/feed.xml",
+        )
+
+    def test_redirect_to_already_emitted_article_is_not_emitted_again(self) -> None:
+        alias = "https://example.com/blog/post-1-reply.html"
+        canonical = "https://example.com/blog/post-1.html"
+        eid = external_id_for(canonical)
+        state = {
+            "emitted": {f"{self.source.id}:{eid}": {"bundle_date": "2026-10-01"}},
+            "sources": {
+                self.source.id: {
+                    "seen": {canonical: {"title": "Old article"}},
+                    "baseline_initialized": True,
+                    "last_ok_at": "2026-10-01T00:00:00+00:00",
+                }
+            },
+        }
+        raw_items = [{"url": alias, "title": "Old article"}]
+
+        with (
+            patch(
+                "sentinel.collectors.articles.rss.fetch_and_parse",
+                return_value=(raw_items, None),
+            ),
+            patch(
+                "sentinel.normalize.probe",
+                return_value=(canonical, 200, "ok"),
+            ),
+            patch(
+                "sentinel.collectors.articles.content.enrich",
+                side_effect=lambda article, _source: article,
+            ) as enrich,
+        ):
+            result = articles.collect_one(self.source, state)
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["new_articles"], [])
+        enrich.assert_not_called()
+        self.assertIn(alias, state["sources"][self.source.id]["seen"])
+
+    def test_two_aliases_redirecting_to_same_new_article_emit_once(self) -> None:
+        alias_a = "https://example.com/blog/post-2-reply-a.html"
+        alias_b = "https://example.com/blog/post-2-reply-b.html"
+        canonical = "https://example.com/blog/post-2.html"
+        state = {
+            "emitted": {},
+            "sources": {
+                self.source.id: {
+                    "seen": {},
+                    "baseline_initialized": True,
+                    "last_ok_at": "2026-10-01T00:00:00+00:00",
+                }
+            },
+        }
+        raw_items = [
+            {"url": alias_a, "title": "New article"},
+            {"url": alias_b, "title": "New article"},
+        ]
+
+        with (
+            patch(
+                "sentinel.collectors.articles.rss.fetch_and_parse",
+                return_value=(raw_items, None),
+            ),
+            patch(
+                "sentinel.normalize.probe",
+                return_value=(canonical, 200, "ok"),
+            ),
+            patch(
+                "sentinel.collectors.articles.content.enrich",
+                side_effect=lambda article, _source: article,
+            ),
+        ):
+            result = articles.collect_one(self.source, state)
+
+        self.assertTrue(result["ok"])
+        self.assertEqual([a["url"] for a in result["new_articles"]], [canonical])
 
 
 if __name__ == "__main__":
