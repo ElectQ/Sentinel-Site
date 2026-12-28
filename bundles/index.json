@@ -1,10 +1,16 @@
 {
   "source_id": "blog_watch",
   "schema_version": 1,
-  "latest": "2026-12-27",
-  "watermark": "2026-12-26T00:00:00+00:00",
-  "updated_at": "2026-12-27T00:33:41.464043+00:00",
+  "latest": "2026-12-28",
+  "watermark": "2026-12-27T02:20:39+00:00",
+  "updated_at": "2026-12-28T00:54:24.737945+00:00",
   "days": [
+    {
+      "date": "2026-12-28",
+      "count": 4,
+      "sha256": "52327f3ad595dbeb9f7c5a1acb9c9daed0cffe74addd033604859fcd5bf00feb",
+      "window_end": "2026-12-27T02:20:39+00:00"
+    },
     {
       "date": "2026-12-27",
       "count": 2,
