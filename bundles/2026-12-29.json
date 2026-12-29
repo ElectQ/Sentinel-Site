@@ -10,8 +10,8 @@
   "producer": {
     "name": "sentinel-site",
     "version": "0.1.0",
-    "run_id": "52439549639",
-    "commit": "c45dec5"
+    "run_id": "52441803829",
+    "commit": "623f549"
   },
   "stats": {
     "total": 73,
@@ -30,9 +30,10 @@
     "failed_lists": [
       "unknowncheats-ac",
       "cobaltstrike-blog",
+      "outflank-blog",
       "cognisys-labs"
     ],
-    "sources_ok": 52,
+    "sources_ok": 51,
     "sources_failed": [
       {
         "id": "unknowncheats-ac",
@@ -43,6 +44,10 @@
         "error": "forced_browser; browser:cf_challenge_unresolved status=403"
       },
       {
+        "id": "outflank-blog",
+        "error": "forced_browser; browser:cf_challenge_unresolved status=403"
+      },
+      {
         "id": "cognisys-labs",
         "error": "html_fetch:[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'labs.cognisys.group'. (_ssl.c:1081); browser:Page.goto: Download is starting\nCall log:\n  - navigating to \"https://labs.cognisys.group/\", waiting until \"domcontentloaded\"\n"
       }
@@ -50,7 +55,7 @@
     "baselines": 0,
     "via_sources": {
       "llm": 10,
-      "browser_llm": 8,
+      "browser_llm": 7,
       "rss": 34
     },
     "llm_usage": {
@@ -58,8 +63,8 @@
       "requests": 9,
       "calls": 9,
       "prompt_tokens": 8999,
-      "completion_tokens": 839,
-      "total_tokens": 9838,
+      "completion_tokens": 612,
+      "total_tokens": 9611,
       "prompt_cache_hit_tokens": 7040,
       "prompt_cache_miss_tokens": 1959
     },
@@ -92,7 +97,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -169,7 +174,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -246,7 +251,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -323,7 +328,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -400,7 +405,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -477,7 +482,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -554,7 +559,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -631,7 +636,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -708,7 +713,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -785,7 +790,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -862,7 +867,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -939,7 +944,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1016,7 +1021,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1093,7 +1098,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1170,7 +1175,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1247,7 +1252,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1324,7 +1329,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1401,7 +1406,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1478,7 +1483,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1555,7 +1560,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1632,7 +1637,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1709,7 +1714,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1786,7 +1791,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1863,7 +1868,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -1940,7 +1945,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2017,7 +2022,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2094,7 +2099,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2171,7 +2176,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2248,7 +2253,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2325,7 +2330,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2402,7 +2407,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2479,7 +2484,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2556,7 +2561,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2633,7 +2638,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2710,7 +2715,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2787,7 +2792,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2864,7 +2869,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -2941,7 +2946,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3018,7 +3023,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3095,7 +3100,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3172,7 +3177,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3249,7 +3254,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3326,7 +3331,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3403,7 +3408,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3480,7 +3485,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3557,7 +3562,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3634,7 +3639,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3711,7 +3716,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3788,7 +3793,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3865,7 +3870,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -3942,7 +3947,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4019,7 +4024,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4096,7 +4101,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4173,7 +4178,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4250,7 +4255,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4327,7 +4332,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4404,7 +4409,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4481,7 +4486,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4558,7 +4563,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4635,7 +4640,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4712,7 +4717,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4789,7 +4794,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4866,7 +4871,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -4943,7 +4948,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5020,7 +5025,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5097,7 +5102,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5174,7 +5179,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5251,7 +5256,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5328,7 +5333,7 @@
       "author_name": "Microsoft Security Update Guide",
       "author_url": "https://msrc.microsoft.com/update-guide",
       "published_at": "2026-12-28T16:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:msrc",
@@ -5405,7 +5410,7 @@
       "author_name": "DenizHalil Blogs",
       "author_url": "https://denizhalil.com/blogs/",
       "published_at": "2026-12-28T09:23:38+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:denizhalil-blogs",
@@ -5482,7 +5487,7 @@
       "author_name": "yage.ai share (Deep News)",
       "author_url": "https://yage.ai/share/",
       "published_at": "2026-12-28T00:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:yage-share",
@@ -5559,7 +5564,7 @@
       "author_name": "Hacktron AI Blog",
       "author_url": "https://www.hacktron.ai/blog",
       "published_at": "2026-12-28T00:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:hacktron-blog",
@@ -5636,7 +5641,7 @@
       "author_name": "yage.ai share (Deep News)",
       "author_url": "https://yage.ai/share/",
       "published_at": "2026-12-27T00:00:00+00:00",
-      "collected_at": "2026-12-29T03:16:18.715711+00:00",
+      "collected_at": "2026-12-29T03:33:26.239008+00:00",
       "tags": [
         "kind:publish",
         "src:yage-share",
