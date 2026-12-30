@@ -4,38 +4,28 @@
   "collect_date": "2026-12-30",
   "collect_window": {
     "start": "2026-12-27T00:00:00+00:00",
-    "end": "2026-12-29T23:30:49.710469+00:00",
-    "hours": 71
+    "end": "2026-12-30T01:49:17.418455+00:00",
+    "hours": 73
   },
   "producer": {
     "name": "sentinel-site",
     "version": "0.1.0",
-    "run_id": "52637176669",
-    "commit": "99a7546"
+    "run_id": "52657605887",
+    "commit": "ea90312"
   },
   "stats": {
     "total": 89,
     "by_kind": {
       "publish": 89
     },
-    "by_via": {
-      "browser_llm": 3,
-      "rss": 86
-    },
-    "by_source": {
-      "aff-wg": 3,
-      "msrc": 80,
-      "yage-share": 4,
-      "denizhalil-blogs": 1,
-      "hacktron-blog": 1
-    },
+    "by_via": {},
+    "by_source": {},
     "failed_lists": [
       "unknowncheats-ac",
       "cobaltstrike-blog",
-      "redsiege-blog",
       "cognisys-labs"
     ],
-    "sources_ok": 51,
+    "sources_ok": 52,
     "sources_failed": [
       {
         "id": "unknowncheats-ac",
@@ -46,10 +36,6 @@
         "error": "forced_browser; browser:cf_challenge_unresolved status=403"
       },
       {
-        "id": "redsiege-blog",
-        "error": "no_candidates"
-      },
-      {
         "id": "cognisys-labs",
         "error": "html_fetch:[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'labs.cognisys.group'. (_ssl.c:1081); browser:Page.goto: Download is starting\nCall log:\n  - navigating to \"https://labs.cognisys.group/\", waiting until \"domcontentloaded\"\n"
       }
@@ -58,21 +44,19 @@
     "via_sources": {
       "llm": 10,
       "browser_llm": 8,
-      "rss": 33
+      "rss": 34
     },
     "llm_usage": {
       "model": "deepseek-v4-flash",
-      "requests": 10,
-      "calls": 10,
-      "prompt_tokens": 10204,
-      "completion_tokens": 1587,
-      "total_tokens": 11791,
-      "prompt_cache_hit_tokens": 7168,
-      "prompt_cache_miss_tokens": 3036
+      "requests": 9,
+      "calls": 9,
+      "prompt_tokens": 8999,
+      "completion_tokens": 771,
+      "total_tokens": 9770,
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 1959
     },
-    "by_content_status": {
-      "ok": 89
-    }
+    "by_content_status": {}
   },
   "items": [
     {
