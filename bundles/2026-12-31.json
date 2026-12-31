@@ -4,28 +4,22 @@
   "collect_date": "2026-12-31",
   "collect_window": {
     "start": "2026-12-29T00:00:00+00:00",
-    "end": "2026-12-30T16:00:00+00:00",
-    "hours": 40
+    "end": "2026-12-31T01:34:51.077272+00:00",
+    "hours": 49
   },
   "producer": {
     "name": "sentinel-site",
     "version": "0.1.0",
-    "run_id": "52862356816",
-    "commit": "8ec70b6"
+    "run_id": "52879565301",
+    "commit": "ee56239"
   },
   "stats": {
     "total": 5,
     "by_kind": {
       "publish": 5
     },
-    "by_via": {
-      "rss": 5
-    },
-    "by_source": {
-      "msrc": 2,
-      "cocomelonc": 1,
-      "yage-share": 2
-    },
+    "by_via": {},
+    "by_source": {},
     "failed_lists": [
       "unknowncheats-ac",
       "cobaltstrike-blog",
@@ -35,7 +29,7 @@
     "sources_failed": [
       {
         "id": "unknowncheats-ac",
-        "error": "forced_browser; browser:Page.content: Unable to retrieve content because the page is navigating and changing the content."
+        "error": "no_candidates"
       },
       {
         "id": "cobaltstrike-blog",
@@ -57,14 +51,12 @@
       "requests": 9,
       "calls": 9,
       "prompt_tokens": 8999,
-      "completion_tokens": 643,
-      "total_tokens": 9642,
+      "completion_tokens": 634,
+      "total_tokens": 9633,
       "prompt_cache_hit_tokens": 7040,
       "prompt_cache_miss_tokens": 1959
     },
-    "by_content_status": {
-      "ok": 5
-    }
+    "by_content_status": {}
   },
   "items": [
     {
