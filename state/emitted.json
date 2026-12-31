@@ -2848,6 +2848,18 @@
     "bundle_date": "2026-11-11",
     "emitted_at": "2026-11-11T01:10:07.021316+00:00"
   },
+  "fushuling:a:0896b884a4740b16": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
+  },
+  "fushuling:a:1471fa6e1c7ed033": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
+  },
+  "fushuling:a:324f1afeda2c460f": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
+  },
   "fushuling:a:3e71662cc1c871af": {
     "bundle_date": "2026-09-28"
   },
@@ -2862,6 +2874,18 @@
   "fushuling:a:5db2a46175ae405d": {
     "bundle_date": "2026-12-24",
     "emitted_at": "2026-12-24T01:17:44.797802+00:00"
+  },
+  "fushuling:a:64c2b194acec54da": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
+  },
+  "fushuling:a:7226506116ac6f7f": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
+  },
+  "fushuling:a:8f9fc346508b62f8": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
   },
   "g3tsyst3m:a:01276ca3701e1b45": {
     "baseline": true,
@@ -2882,6 +2906,10 @@
   "g3tsyst3m:a:64f191ff214cd772": {
     "baseline": true,
     "bundle_date": "baseline"
+  },
+  "g3tsyst3m:a:73abe5e892006904": {
+    "bundle_date": "2027-01-01",
+    "emitted_at": "2026-12-31T23:30:36.862830+00:00"
   },
   "g3tsyst3m:a:75440f3f4ffa3b58": {
     "bundle_date": "2026-10-05",
