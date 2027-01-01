@@ -4,43 +4,32 @@
   "collect_date": "2027-01-01",
   "collect_window": {
     "start": "2026-12-31T00:00:00+00:00",
-    "end": "2026-12-31T23:30:36.862830+00:00",
-    "hours": 23
+    "end": "2027-01-01T01:50:43.116716+00:00",
+    "hours": 25
   },
   "producer": {
     "name": "sentinel-site",
     "version": "0.1.0",
-    "run_id": "53055670408",
-    "commit": "23c2a27"
+    "run_id": "53071713856",
+    "commit": "26ff0a0"
   },
   "stats": {
     "total": 7,
     "by_kind": {
       "publish": 7
     },
-    "by_via": {
-      "llm": 6,
-      "rss": 1
-    },
-    "by_source": {
-      "fushuling": 6,
-      "g3tsyst3m": 1
-    },
+    "by_via": {},
+    "by_source": {},
     "failed_lists": [
       "unknowncheats-ac",
-      "aff-wg",
       "cobaltstrike-blog",
       "cognisys-labs"
     ],
-    "sources_ok": 51,
+    "sources_ok": 52,
     "sources_failed": [
       {
         "id": "unknowncheats-ac",
-        "error": "no_candidates"
-      },
-      {
-        "id": "aff-wg",
-        "error": "forced_browser; browser:Page.goto: net::ERR_TIMED_OUT at https://aff-wg.org/\nCall log:\n  - navigating to \"https://aff-wg.org/\", waiting until \"domcontentloaded\"\n"
+        "error": "forced_browser; browser:Page.content: Unable to retrieve content because the page is navigating and changing the content."
       },
       {
         "id": "cobaltstrike-blog",
@@ -54,22 +43,20 @@
     "baselines": 0,
     "via_sources": {
       "llm": 10,
-      "browser_llm": 7,
+      "browser_llm": 8,
       "rss": 34
     },
     "llm_usage": {
       "model": "deepseek-v4-flash",
-      "requests": 10,
-      "calls": 10,
-      "prompt_tokens": 11581,
-      "completion_tokens": 787,
-      "total_tokens": 12368,
-      "prompt_cache_hit_tokens": 7168,
-      "prompt_cache_miss_tokens": 4413
+      "requests": 9,
+      "calls": 9,
+      "prompt_tokens": 8999,
+      "completion_tokens": 572,
+      "total_tokens": 9571,
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 1959
     },
-    "by_content_status": {
-      "ok": 7
-    }
+    "by_content_status": {}
   },
   "items": [
     {
