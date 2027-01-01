@@ -2863,6 +2863,10 @@
   "fushuling:a:3e71662cc1c871af": {
     "bundle_date": "2026-09-28"
   },
+  "fushuling:a:3f0f0a313e21815b": {
+    "bundle_date": "2027-01-02",
+    "emitted_at": "2027-01-01T23:30:36.634223+00:00"
+  },
   "fushuling:a:57e007bcfea4c7fb": {
     "bundle_date": "2026-11-20",
     "emitted_at": "2026-11-20T02:11:53.768317+00:00"
@@ -12329,6 +12333,10 @@
   "yage-share:a:78da67da55034042": {
     "bundle_date": "2026-07-27"
   },
+  "yage-share:a:7a7e6384dacee7fb": {
+    "bundle_date": "2027-01-02",
+    "emitted_at": "2027-01-01T23:30:36.634223+00:00"
+  },
   "yage-share:a:7b5df4b80304c5df": {
     "bundle_date": "2026-11-17",
     "emitted_at": "2026-11-17T03:37:49.483584+00:00"
@@ -12715,6 +12723,10 @@
   },
   "yage-share:a:bc738c7c6e1ba6c2": {
     "bundle_date": "2026-09-08"
+  },
+  "yage-share:a:bc9561e6e86826d6": {
+    "bundle_date": "2027-01-02",
+    "emitted_at": "2027-01-01T23:30:36.634223+00:00"
   },
   "yage-share:a:bde5cfb68b29e371": {
     "bundle_date": "2026-11-02",
