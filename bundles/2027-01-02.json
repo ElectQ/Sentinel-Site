@@ -4,40 +4,35 @@
   "collect_date": "2027-01-02",
   "collect_window": {
     "start": "2026-12-31T00:00:00+00:00",
-    "end": "2027-01-01T23:30:36.634223+00:00",
-    "hours": 47
+    "end": "2027-01-02T01:54:06.291904+00:00",
+    "hours": 49
   },
   "producer": {
     "name": "sentinel-site",
     "version": "0.1.0",
-    "run_id": "53216526745",
-    "commit": "1a9cb0d"
+    "run_id": "53232200901",
+    "commit": "2d7b0c5"
   },
   "stats": {
-    "total": 3,
+    "total": 5,
     "by_kind": {
-      "publish": 3
+      "publish": 5
     },
     "by_via": {
-      "llm": 1,
-      "rss": 2
+      "browser_llm": 2
     },
     "by_source": {
-      "fushuling": 1,
-      "yage-share": 2
+      "unknowncheats-ac": 2
     },
     "failed_lists": [
-      "unknowncheats-ac",
       "redheadsec",
       "cobaltstrike-blog",
+      "outflank-blog",
+      "redsiege-blog",
       "cognisys-labs"
     ],
-    "sources_ok": 51,
+    "sources_ok": 50,
     "sources_failed": [
-      {
-        "id": "unknowncheats-ac",
-        "error": "no_candidates"
-      },
       {
         "id": "redheadsec",
         "error": "html_fetch:http_500"
@@ -45,6 +40,14 @@
       {
         "id": "cobaltstrike-blog",
         "error": "forced_browser; browser:cf_challenge_unresolved status=403"
+      },
+      {
+        "id": "outflank-blog",
+        "error": "forced_browser; browser:cf_challenge_unresolved status=403"
+      },
+      {
+        "id": "redsiege-blog",
+        "error": "no_candidates"
       },
       {
         "id": "cognisys-labs",
@@ -55,23 +58,177 @@
     "via_sources": {
       "llm": 10,
       "browser_llm": 8,
-      "rss": 33
+      "rss": 32
     },
     "llm_usage": {
       "model": "deepseek-v4-flash",
       "requests": 10,
       "calls": 10,
-      "prompt_tokens": 10215,
-      "completion_tokens": 748,
-      "total_tokens": 10963,
-      "prompt_cache_hit_tokens": 6016,
-      "prompt_cache_miss_tokens": 4199
+      "prompt_tokens": 10384,
+      "completion_tokens": 982,
+      "total_tokens": 11366,
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 3728
     },
     "by_content_status": {
-      "ok": 3
+      "ok": 2
     }
   },
   "items": [
+    {
+      "id": "a:0c61c628bf2aeb6b",
+      "who": "unknowncheats-ac",
+      "who_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "action": "publish",
+      "target": "AMD SVM Type-1 Hypervisor for Arbitrary R/W",
+      "target_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/788714-amd-svm-type-1-hypervisor-arbitrary.html",
+      "text": "unknowncheats-ac published: AMD SVM Type-1 Hypervisor for Arbitrary R/W",
+      "at": "2027-01-02T01:54:06.291904+00:00",
+      "external_id": "a:0c61c628bf2aeb6b",
+      "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/788714-amd-svm-type-1-hypervisor-arbitrary.html",
+      "title": "AMD SVM Type-1 Hypervisor for Arbitrary R/W",
+      "content": "Quote:\nOriginally Posted by\nSubarashiili\nyeah its totally doable, arbitrary r/w is one of the easiest things to do with a minimal type 1 since you only need to intercept cpuid or vmcall and leave everything else alone\nfor the reading part you map all physical memory 1:1 in your hv's page tables then just walk the guest's 4-level page tables manually (target_cr3 -> GPA, and through nCR3 too if npt is on) and copy it in 4kb chunks. from ring 3 you just pass a pointer to a request struct/buffer, and in vmexit you read that struct using the caller's vmcb->save_state.cr3 and write the output straight back into it. just make sure your ring 3 buffer is locked/pre-touched because ring -1 cant page stuff if windwos paged it out. also dont do 1 vmexit per read or your fps will die, pass an array of reads and batch them in one hypercall. you can resolve target_cr3 in ring -1 by grabbing ntoskrnl from idtr/lstar and walking PsActiveProcessHead.\nAs for auth, checking a key in rcx takes like 1 cycle while the vmexit takes 1000+, so skipping the key check wont save you any performance. if you want to actually secure without extra overhead just do a init handshake that whitelists your callers cr3 and fast path out on normal cpuid calls so rdtsc timing doesnt catch you\nafter reading his synopsis above, I would definitely have to give it my approval, he pretty much covered everything you need to start learning and understanding very very well for now. This is definitely one of my favorite routes to take and the power of a well done h.v. is extraordinary as it pertains to game hacking, offsec, exploit dev, you name it...good luck!",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "browser",
+      "content_source_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/788714-amd-svm-type-1-hypervisor-arbitrary.html",
+      "content_chars": 1639,
+      "content_sha256": "b55f13e7d5e4c750867059beedccc4632ecb545517317995f12d590c84aba6f6",
+      "content_fetched_at": "2027-01-02T01:54:45.883923+00:00",
+      "author": "unknowncheats-ac",
+      "author_name": "UnknownCheats Anti-Cheat",
+      "author_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "published_at": "2027-01-02T01:54:06.291904+00:00",
+      "collected_at": "2027-01-02T01:54:06.291904+00:00",
+      "tags": [
+        "kind:publish",
+        "src:unknowncheats-ac",
+        "via:browser_llm",
+        "channel:browser_llm"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/788714-amd-svm-type-1-hypervisor-arbitrary.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "unknowncheats-ac",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "unknowncheats-ac",
+          "name": "UnknownCheats Anti-Cheat",
+          "home_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "article": {
+          "title": "AMD SVM Type-1 Hypervisor for Arbitrary R/W",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/788714-amd-svm-type-1-hypervisor-arbitrary.html",
+          "content_sha256": "b55f13e7d5e4c750867059beedccc4632ecb545517317995f12d590c84aba6f6"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "browser_llm",
+        "collect_mode": "browser_llm",
+        "time_precision": "daily_window",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "browser"
+      }
+    },
+    {
+      "id": "a:913694189a29db4a",
+      "who": "unknowncheats-ac",
+      "who_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "action": "publish",
+      "target": "UEFI Hypervisor Design: How to install EPT hooks before the kernel has started",
+      "target_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/790850-uefi-hypervisor-design-install-ept-hooks-kernel-started.html",
+      "text": "unknowncheats-ac published: UEFI Hypervisor Design: How to install EPT hooks before the kernel has started",
+      "at": "2027-01-02T01:54:06.291904+00:00",
+      "external_id": "a:913694189a29db4a",
+      "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/790850-uefi-hypervisor-design-install-ept-hooks-kernel-started.html",
+      "title": "UEFI Hypervisor Design: How to install EPT hooks before the kernel has started",
+      "content": "So I am developing a Intel VT-X UEFI hypervisor, when installing the EPT hooks, most of the implementations I saw relies on having an identity mapping, and installs the EPT hook on a vm-exit, so the cpu loads their page tables.\nI was trying to see if I can install them before the kernel even starts executing, so I can be for sure that will receive my calls very early, or its just a challenge I am trying to do.\nat first I attempted to hook bootloader functions, and wait till the kernel is mapped, and the cr3 is loaded with system process pml4, when winload.efi for instance first starts cr3 will have the value of the system process pml4.\nAnd to install the hooks, I need the function virtual address, I need to translate that to a guest physical address, which requires walking the guest page tables, but we only got a guest physical address of a pml4 and no virtual mapping of it in the system pml4 we are loaded with, we aren't on the uefi environment identity mappings anymore, and I can't do it earlier because the kernel might not have been mapped yet.\nWhat I ended up doing was basically hook OslArchTransferToKernel which should transition to KiSystemStartup64, and at this point we can enable MTF, so we break on the very first instruction, and at this point I can just use the same method everybody is using.\nBut I was thinking if i can do it without that, happy to hear from people here, and sorry if my writing was unorganized or hard to read.",
+      "content_format": "text/plain",
+      "content_status": "ok",
+      "content_via": "browser",
+      "content_source_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/790850-uefi-hypervisor-design-install-ept-hooks-kernel-started.html",
+      "content_chars": 1460,
+      "content_sha256": "fa107a7ff8838c4075db5878e84d8080bd195e1b9c0b3b13eeadd71bf7b08e1e",
+      "content_fetched_at": "2027-01-02T01:54:49.082141+00:00",
+      "author": "unknowncheats-ac",
+      "author_name": "UnknownCheats Anti-Cheat",
+      "author_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+      "published_at": "2027-01-02T01:54:06.291904+00:00",
+      "collected_at": "2027-01-02T01:54:06.291904+00:00",
+      "tags": [
+        "kind:publish",
+        "src:unknowncheats-ac",
+        "via:browser_llm",
+        "channel:browser_llm"
+      ],
+      "hashtags": [],
+      "links": [
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/",
+        "https://www.unknowncheats.me/forum/general-programming-and-reversing/790850-uefi-hypervisor-design-install-ept-hooks-kernel-started.html"
+      ],
+      "refs": {
+        "actor": {
+          "login": "unknowncheats-ac",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "repo": null,
+        "target_user": null,
+        "forkee": null,
+        "source": {
+          "id": "unknowncheats-ac",
+          "name": "UnknownCheats Anti-Cheat",
+          "home_url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/"
+        },
+        "article": {
+          "title": "UEFI Hypervisor Design: How to install EPT hooks before the kernel has started",
+          "url": "https://www.unknowncheats.me/forum/general-programming-and-reversing/790850-uefi-hypervisor-design-install-ept-hooks-kernel-started.html",
+          "content_sha256": "fa107a7ff8838c4075db5878e84d8080bd195e1b9c0b3b13eeadd71bf7b08e1e"
+        }
+      },
+      "media": {
+        "photos": [],
+        "videos": []
+      },
+      "metrics": {
+        "circle_count": null,
+        "trending": false,
+        "trending_front_page": false
+      },
+      "flags": {
+        "kind": "publish",
+        "via": "browser_llm",
+        "collect_mode": "browser_llm",
+        "time_precision": "daily_window",
+        "is_follow": false,
+        "is_repo_event": false,
+        "url_corrected": false,
+        "fetch_status": "ok",
+        "content_status": "ok",
+        "content_via": "browser"
+      }
+    },
     {
       "id": "a:3f0f0a313e21815b",
       "who": "fushuling",
